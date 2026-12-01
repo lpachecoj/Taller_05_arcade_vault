@@ -1,6 +1,6 @@
 # SPEC 04 — Integración de Supabase en Next.js
 
-> **Status:** aprobado
+> **Status:** implementado
 > **Depends on:** ninguna (no modifica pantallas de SPEC 01–03)
 > **Date:** 2026-12-01
 > **Objective:** Integrar Supabase en la app con `@supabase/ssr` (clientes de navegador y servidor, `proxy.ts` de refresco de sesión y endpoint de salud), sin crear tablas.
