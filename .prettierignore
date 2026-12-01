@@ -1,0 +1,5 @@
+.next/
+node_modules/
+references/
+.playwright-mcp/
+package-lock.json
