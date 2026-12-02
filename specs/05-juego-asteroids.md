@@ -133,7 +133,7 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 - [ ] PAUSA congela el juego (nave, asteroides y balas dejan de moverse) y muestra el overlay "EN PAUSA"; REANUDAR lo continúa sin saltos. Con pausa, las teclas no mueven la nave.
 - [ ] Al perder la última vida se abre el modal "FIN DEL JUEGO" con el puntaje final, una sola vez.
 - [ ] "FIN" abre el modal con el puntaje actual y detiene el juego.
-- [ ] En el modal se puede escribir el nombre (incluido el espacio) sin disparar ni desplazar; "GUARDAR PUNTUACIÓN" añade `{ game: "asteroids", score, name, at }` a `av_scores`.
+- [ ] En el modal se puede escribir el nombre (incluido el espacio) sin disparar ni desplazar; "GUARDAR PUNTUACIÓN" ya no escribe en `av_scores`: criterio reemplazado por SPEC 06 (se guarda en Supabase con `game_id = 'asteroids'`).
 - [ ] "JUGAR DE NUEVO" reinicia puntaje en 0, 3 vidas, nivel 1 y nuevos asteroides.
 - [ ] Al pulsar "SALIR" o navegar a otra ruta no queda ningún bucle `requestAnimationFrame` ni listener activo (el motor llama `stop()`); volver a entrar inicia una partida limpia.
 - [ ] En desarrollo (Strict Mode) no se ven dos naves ni la velocidad duplicada.

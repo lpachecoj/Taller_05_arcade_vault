@@ -9,17 +9,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { PuntuacionGuardada, Usuario } from "@/lib/data";
+import type { Usuario } from "@/lib/data";
 
 const USER_KEY = "av_user";
-const SCORES_KEY = "av_scores";
 
 interface SessionContextValue {
   user: Usuario | null;
   /** Inicia sesión con un usuario; `null` equivale a invitado (sin sesión). */
   login: (user: Usuario | null) => void;
   signOut: () => void;
-  saveScore: (entry: Omit<PuntuacionGuardada, "at">) => void;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -70,21 +68,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const saveScore = useCallback((entry: Omit<PuntuacionGuardada, "at">) => {
-    try {
-      const raw = localStorage.getItem(SCORES_KEY);
-      const parsed: unknown = raw ? JSON.parse(raw) : [];
-      const all: PuntuacionGuardada[] = Array.isArray(parsed) ? parsed : [];
-      all.push({ ...entry, at: Date.now() });
-      localStorage.setItem(SCORES_KEY, JSON.stringify(all));
-    } catch {
-      // ignorar
-    }
-  }, []);
-
   const value = useMemo(
-    () => ({ user, login, signOut, saveScore }),
-    [user, login, signOut, saveScore],
+    () => ({ user, login, signOut }),
+    [user, login, signOut],
   );
 
   return (
