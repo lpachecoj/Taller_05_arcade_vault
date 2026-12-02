@@ -500,6 +500,14 @@ a { color: inherit; text-decoration: none; }
   text-shadow: 0 0 8px var(--yellow);
 }
 
+.cover-asteroids { background: radial-gradient(circle at 50% 50%, #04041c, #000); }
+.cover-asteroids::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMidYMid slice'%3E%3Cpolygon points='272.0,130.3 267.1,98.9 268.5,89.3 265.7,67.9 282.1,53.7 301.1,41.0 313.6,68.0 326.8,77.4 327.0,100.6 335.2,127.4 309.7,139.0 281.7,141.0' fill='none' stroke='%23ff006e' stroke-width='2' stroke-linejoin='round'/%3E%3Cpolygon points='79.1,220.7 87.0,191.1 106.6,180.6 121.2,196.7 133.8,209.5 157.0,217.2 148.6,251.0 133.7,251.1 113.5,264.8 90.5,267.7 85.8,236.1' fill='none' stroke='%23ff006e' stroke-width='2' stroke-linejoin='round'/%3E%3Cpolygon points='66.8,60.5 76.2,50.5 94.9,61.6 115.5,65.8 103.8,81.8 96.2,105.6 79.6,96.1 72.8,90.3 55.2,77.9' fill='none' stroke='%23f5ff00' stroke-width='2' stroke-linejoin='round'/%3E%3Cpolygon points='355.4,240.1 339.2,247.9 332.3,237.1 327.1,232.8 328.3,220.5 331.5,209.1 345.0,205.7 354.0,214.8 366.7,216.1 369.1,238.9' fill='none' stroke='%23f5ff00' stroke-width='2' stroke-linejoin='round'/%3E%3Cpolygon points='201.4,52.6 202.6,41.4 212.9,36.4 219.0,43.1 221.7,48.3 221.8,60.4 214.1,60.1 203.5,58.9' fill='none' stroke='%2300ff88' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpolygon points='51.3,148.3 56.5,152.6 55.9,161.0 49.8,164.8 39.2,170.7 32.2,161.9 35.0,154.0 44.2,148.6' fill='none' stroke='%2300ff88' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpolygon points='238.3,236.2 247.1,233.6 254.6,231.4 258.1,239.2 263.8,245.2 259.4,250.9 247.5,250.6 242.3,248.0 235.5,241.4' fill='none' stroke='%2300ff88' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cg transform='translate(196 168) rotate(-68) scale(1.25)'%3E%3Cpolygon points='20,0 -12,-9 -7,0 -12,9' fill='none' stroke='%2300f5ff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpolyline points='-8,-4 -17,0 -8,4' fill='none' stroke='%23f5ff00' stroke-width='1.6'/%3E%3C/g%3E%3Ccircle cx='215' cy='129' r='2.4' fill='%23f5ff00'/%3E%3Ccircle cx='221' cy='112' r='2.4' fill='%23f5ff00'/%3E%3Ccircle cx='350' cy='28' r='1.6' fill='%2300f5ff'/%3E%3Ccircle cx='28' cy='36' r='1.6' fill='%2300f5ff'/%3E%3Ccircle cx='160' cy='110' r='1.6' fill='%2300f5ff'/%3E%3Ccircle cx='300' cy='176' r='1.6' fill='%2300f5ff'/%3E%3Ccircle cx='22' cy='262' r='1.6' fill='%2300f5ff'/%3E%3Ccircle cx='386' cy='150' r='1.6' fill='%2300f5ff'/%3E%3Ccircle cx='190' cy='276' r='1.6' fill='%2300f5ff'/%3E%3Ccircle cx='120' cy='140' r='1.6' fill='%2300f5ff'/%3E%3C/svg%3E") center / cover no-repeat;
+  filter: drop-shadow(0 0 4px rgba(255,0,110,0.55)) drop-shadow(0 0 6px rgba(0,245,255,0.35));
+}
+
 .cover-rana { background: linear-gradient(180deg,#001f2a,#0a0a18); }
 .cover-rana::after {
   content: "";

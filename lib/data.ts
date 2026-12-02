@@ -122,6 +122,17 @@ export const GAMES: Juego[] = [
     best: 24,
     plays: "4.2K",
   },
+  {
+    id: "asteroids",
+    title: "ASTEROIDS",
+    short: "Pilota tu nave y pulveriza el campo de asteroides.",
+    long: "Una nave solitaria flota en un espacio sin bordes: lo que sale por un lado reaparece por el otro. Rota, propulsa y dispara para partir rocas grandes en medianas y pequeñas, recoge el triple disparo y sobrevive con tres vidas.",
+    cat: "SHOOTER",
+    cover: "cover-asteroids",
+    color: "cyan",
+    best: 0,
+    plays: "0",
+  },
 ];
 
 export const CATS = ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "VERSUS"] as const;
