@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Library } from "@/components/library";
+import { getGameStats } from "@/lib/scores";
 
 export const metadata: Metadata = {
   // El template del layout raíz no aplica a la página de la misma carpeta
@@ -8,5 +10,15 @@ export const metadata: Metadata = {
 };
 
 export default function GamesPage() {
-  return <Library />;
+  return (
+    <Suspense fallback={<Library stats={undefined} />}>
+      <LibraryWithStats />
+    </Suspense>
+  );
+}
+
+// Lectura dinámica (sin caché) dentro de <Suspense>; null si Supabase no responde.
+async function LibraryWithStats() {
+  const stats = await getGameStats();
+  return <Library stats={stats} />;
 }

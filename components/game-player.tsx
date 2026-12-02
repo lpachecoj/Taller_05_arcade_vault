@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Juego } from "@/lib/data";
 import { useSession } from "@/components/session-provider";
+import { submitScore } from "@/app/juegos/[id]/jugar/actions";
 import {
   AsteroidsCanvas,
   type AsteroidsCanvasHandle,
@@ -12,13 +13,15 @@ import {
 const LIVES = 3;
 
 export function GamePlayer({ game }: { game: Juego }) {
-  const { user, saveScore } = useSession();
+  const { user } = useSession();
   const [score, setScore] = useState(0);
   const [paused, setPaused] = useState(false);
   const [over, setOver] = useState(false);
   // null = el jugador no ha editado el nombre; se usa el de la sesión (que carga tras montar)
   const [nameEdit, setNameEdit] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(false);
   // Solo "asteroids" es jugable: vidas y nivel reales vienen del motor
   const isAsteroids = game.id === "asteroids";
   const [astLives, setAstLives] = useState(LIVES);
@@ -57,13 +60,25 @@ export function GamePlayer({ game }: { game: Juego }) {
     setPaused(false);
     setOver(false);
     setSaved(false);
+    setSaving(false);
+    setSaveError(false);
     asteroidsRef.current?.restart();
     refocusGame();
   };
 
-  const save = () => {
-    saveScore({ game: game.id, score, name });
-    setSaved(true);
+  const save = async () => {
+    if (saving) return;
+    setSaving(true);
+    setSaveError(false);
+    try {
+      const res = await submitScore({ game: game.id, score, name });
+      if (res.ok) setSaved(true);
+      else setSaveError(true);
+    } catch {
+      setSaveError(true);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -184,12 +199,31 @@ export function GamePlayer({ game }: { game: Juego }) {
                   onChange={(e) => setNameEdit(e.target.value.toUpperCase().slice(0, 10))}
                   placeholder="TUS INICIALES"
                 />
-                <button type="button" className="btn yellow" onClick={save}>
-                  GUARDAR PUNTUACIÓN
+                <button
+                  type="button"
+                  className="btn yellow"
+                  onClick={save}
+                  disabled={saving}
+                >
+                  {saving ? "GUARDANDO…" : "GUARDAR PUNTUACIÓN"}
                 </button>
               </div>
             ) : (
               <div className="toast-saved">▸ PUNTUACIÓN GUARDADA_</div>
+            )}
+            {saveError && !saved && (
+              <div
+                className="mono"
+                role="alert"
+                style={{
+                  color: "var(--magenta)",
+                  fontSize: 12,
+                  letterSpacing: "0.12em",
+                  marginTop: 10,
+                }}
+              >
+                NO SE PUDO GUARDAR · REINTENTA
+              </div>
             )}
             <div className="actions">
               <button type="button" className="btn" onClick={restart}>

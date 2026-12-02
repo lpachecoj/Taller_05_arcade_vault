@@ -1,19 +1,75 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { GAMES, seededScores } from "@/lib/data";
+import { GAMES } from "@/lib/data";
+import { formatDate } from "@/lib/format-date";
+import type { GlobalRankingRow, RankingRow } from "@/lib/scores";
 import { useSession } from "@/components/session-provider";
 
 const fmt = (n: number) => n.toLocaleString("es-ES");
 
-export function HallOfFame() {
+const GLOBAL = "global";
+const SHOWN = 10; // se piden 50 filas por pestaña y se muestran 10
+
+export interface SalonData {
+  global: GlobalRankingRow[] | null;
+  games: Record<string, RankingRow[] | null>;
+}
+
+// Fila normalizada para pintar tanto el ranking global como el de un juego
+interface Row {
+  rank: number;
+  name: string;
+  score: number;
+  extra: string; // fecha (por juego) o nº de juegos (global)
+}
+
+const MSG_STYLE = {
+  gridColumn: "1 / -1",
+  textAlign: "center" as const,
+  padding: "28px 16px",
+  color: "var(--ink-dim)",
+  fontSize: 12,
+  letterSpacing: "0.14em",
+};
+
+function toRows(tab: string, data: SalonData): Row[] | null {
+  if (tab === GLOBAL) {
+    return (
+      data.global?.map((r) => ({
+        rank: r.rank,
+        name: r.name,
+        score: r.total,
+        extra: String(r.games),
+      })) ?? null
+    );
+  }
+  return (
+    data.games[tab]?.map((r) => ({
+      rank: r.rank,
+      name: r.name,
+      score: r.score,
+      extra: formatDate(r.date),
+    })) ?? null
+  );
+}
+
+/** `data` undefined = cargando. */
+export function HallOfFame({ data }: { data: SalonData | undefined }) {
   const { user } = useSession();
-  const [tab, setTab] = useState(GAMES[0].id);
-  const rows = useMemo(() => seededScores(tab.length * 23 + 7, 12), [tab]);
-  const game = GAMES.find((g) => g.id === tab) ?? GAMES[0];
-  const youRank = 8 + (tab.length % 4);
-  const youScore = rows[5].score - 2400;
+  const [tab, setTab] = useState<string>(GLOBAL);
+  const isGlobal = tab === GLOBAL;
+  const game = GAMES.find((g) => g.id === tab);
+
+  const all = data ? toRows(tab, data) : undefined; // undefined = cargando, null = error
+  const rows = all?.slice(0, SHOWN) ?? [];
+  const userName = user?.name.trim().toUpperCase();
+  const mine = userName ? all?.find((r) => r.name === userName) : undefined;
+
+  const slot = (i: number) => rows[i];
+  const extraOf = (r: Row | undefined) =>
+    !r ? "" : isGlobal ? `${r.extra} ${r.extra === "1" ? "JUEGO" : "JUEGOS"}` : r.extra;
 
   return (
     <div className="av-hall fade-in">
@@ -25,6 +81,13 @@ export function HallOfFame() {
       </div>
 
       <div className="hall-tabs">
+        <button
+          type="button"
+          className={"chip" + (isGlobal ? " active" : "")}
+          onClick={() => setTab(GLOBAL)}
+        >
+          GLOBAL
+        </button>
         {GAMES.map((g) => (
           <button
             key={g.id}
@@ -40,9 +103,9 @@ export function HallOfFame() {
       <div className="podium">
         <div className="podium-slot silver">
           <div className="rank-num">02</div>
-          <div className="name">{rows[1].name}</div>
-          <div className="score">{fmt(rows[1].score)}</div>
-          <div className="date">{rows[1].date}</div>
+          <div className="name">{slot(1)?.name ?? "—"}</div>
+          <div className="score">{slot(1) ? fmt(slot(1).score) : "—"}</div>
+          <div className="date">{extraOf(slot(1))}</div>
         </div>
         <div className="podium-slot gold">
           <div
@@ -54,17 +117,17 @@ export function HallOfFame() {
           <div className="rank-num" style={{ fontSize: 36, marginTop: 4 }}>
             01
           </div>
-          <div className="name">{rows[0].name}</div>
+          <div className="name">{slot(0)?.name ?? "—"}</div>
           <div className="score" style={{ fontSize: 20 }}>
-            {fmt(rows[0].score)}
+            {slot(0) ? fmt(slot(0).score) : "—"}
           </div>
-          <div className="date">{rows[0].date}</div>
+          <div className="date">{extraOf(slot(0))}</div>
         </div>
         <div className="podium-slot bronze">
           <div className="rank-num">03</div>
-          <div className="name">{rows[2].name}</div>
-          <div className="score">{fmt(rows[2].score)}</div>
-          <div className="date">{rows[2].date}</div>
+          <div className="name">{slot(2)?.name ?? "—"}</div>
+          <div className="score">{slot(2) ? fmt(slot(2).score) : "—"}</div>
+          <div className="date">{extraOf(slot(2))}</div>
         </div>
       </div>
 
@@ -73,39 +136,55 @@ export function HallOfFame() {
           <div>RANGO</div>
           <div>JUGADOR</div>
           <div>PUNTUACIÓN</div>
-          <div>FECHA</div>
+          <div>{isGlobal ? "JUEGOS" : "FECHA"}</div>
         </div>
-        {rows.map((r, i) => (
-          <div
-            key={tab + r.name + i}
-            className={
-              "tr" + (i === 0 ? " top1" : i === 1 ? " top2" : i === 2 ? " top3" : "")
-            }
-            style={{ animationDelay: `${i * 50}ms` }}
-          >
-            <div className="rk">#{String(r.rank).padStart(2, "0")}</div>
-            <div className="pl">{r.name}</div>
-            <div className="sc">{fmt(r.score)}</div>
-            <div className="dt">{r.date}</div>
+        {all === undefined ? (
+          <div className="mono" style={MSG_STYLE}>
+            CARGANDO…
           </div>
-        ))}
-        {user && (
+        ) : all === null ? (
+          <div className="mono" style={MSG_STYLE}>
+            RANKING NO DISPONIBLE
+          </div>
+        ) : rows.length === 0 ? (
+          <div className="mono" style={MSG_STYLE}>
+            AÚN NO HAY PUNTAJES
+          </div>
+        ) : (
+          rows.map((r, i) => (
+            <div
+              key={tab + r.name}
+              className={
+                "tr" + (i === 0 ? " top1" : i === 1 ? " top2" : i === 2 ? " top3" : "")
+              }
+              style={{ animationDelay: `${i * 50}ms` }}
+            >
+              <div className="rk">#{String(r.rank).padStart(2, "0")}</div>
+              <div className="pl">{r.name}</div>
+              <div className="sc">{fmt(r.score)}</div>
+              <div className="dt">{r.extra}</div>
+            </div>
+          ))
+        )}
+        {mine && (
           <>
-            <div className="tr you-label">▸ TU MEJOR MARCA EN {game.title}</div>
+            <div className="tr you-label">
+              ▸ TU MEJOR MARCA {isGlobal ? "GLOBAL" : `EN ${game?.title ?? ""}`}
+            </div>
             <div className="tr you" style={{ animationDelay: `${rows.length * 50 + 50}ms` }}>
               <div className="rk" style={{ color: "var(--yellow)" }}>
-                #{String(youRank).padStart(2, "0")}
+                #{String(mine.rank).padStart(2, "0")}
               </div>
               <div className="pl" style={{ color: "var(--yellow)" }}>
-                {user.name}
+                {mine.name}
               </div>
               <div
                 className="sc"
                 style={{ color: "var(--yellow)", textShadow: "0 0 6px rgba(245,255,0,0.5)" }}
               >
-                {fmt(youScore || 9999)}
+                {fmt(mine.score)}
               </div>
-              <div className="dt">11/05/2026</div>
+              <div className="dt">{mine.extra}</div>
             </div>
           </>
         )}

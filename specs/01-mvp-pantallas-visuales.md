@@ -107,10 +107,10 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 - [ ] La Biblioteca muestra 9 tarjetas; el chip "SHOOTER" deja 3 (INVASORES, ROCAS, ASTEROIDS); el chip "ARCADE" deja 4.
 - [ ] Buscar "xyz" muestra "NO HAY RESULTADOS"; buscar "rana" deja solo RANARIA.
 - [ ] Clic en una tarjeta o en su botón JUGAR navega a `/juegos/[id]`.
-- [ ] El Detalle muestra 10 filas de puntuaciones; las 3 primeras tienen estilo top1/top2/top3.
+- [ ] ~~El Detalle muestra 10 filas de puntuaciones mock~~ Reemplazado por SPEC 06: el Detalle muestra el top 10 real del juego (las 3 primeras con estilo top1/top2/top3).
 - [ ] "JUGAR AHORA" navega a `/juegos/[id]/jugar`; "VOLVER AL VAULT" navega a `/`.
 - [ ] En el Reproductor la puntuación aumenta sola; "PAUSA" la detiene y muestra "EN PAUSA"; "REANUDAR" la retoma.
-- [ ] "FIN" abre el modal; "GUARDAR PUNTUACIÓN" añade una entrada a `localStorage["av_scores"]` y muestra "PUNTUACIÓN GUARDADA_".
+- [ ] "FIN" abre el modal; "GUARDAR PUNTUACIÓN" muestra "PUNTUACIÓN GUARDADA_". Guardado en `localStorage["av_scores"]` reemplazado por SPEC 06 (se guarda en Supabase).
 - [ ] "JUGAR DE NUEVO" reinicia puntuación a 0, vidas a 3 y nivel a 1.
 - [ ] En Acceso, "CREAR CUENTA" muestra el campo de correo; "INICIAR SESIÓN" lo oculta.
 - [ ] Enviar el formulario con usuario "kai" guarda `av_user = {"name":"KAI"}` y redirige a `/`; el navbar muestra "KAI ▾".
@@ -118,7 +118,7 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 - [ ] "JUGAR COMO INVITADO" redirige a `/` y el navbar muestra "Iniciar Sesión".
 - [ ] Clic en "KAI ▾" cierra la sesión y elimina `av_user`.
 - [ ] Tras recargar la página, la sesión persiste.
-- [ ] El Salón muestra podio, 12 filas, y cambia de datos al elegir otro juego; la fila "TU MEJOR MARCA" aparece solo con sesión.
+- [ ] ~~El Salón muestra podio, 12 filas mock~~ Reemplazado por SPEC 06: el Salón muestra podio y ranking reales (pestaña GLOBAL y una por juego); cambia de datos al elegir otra pestaña y "TU MEJOR MARCA" aparece solo con sesión y marca en el top 50.
 - [ ] El enlace activo del navbar es "Biblioteca" en `/`, `/juegos/*` y `/juegos/*/jugar`, y "Salón de la Fama" en `/salon`.
 - [ ] A 375 px aparece el botón hamburguesa; abre y cierra el panel móvil con enlaces funcionales.
 - [ ] La consola del navegador no muestra errores de hidratación en ninguna de las 5 pantallas.

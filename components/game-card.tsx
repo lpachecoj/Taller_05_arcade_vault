@@ -3,6 +3,7 @@
 import { useRef, type MouseEvent } from "react";
 import Link from "next/link";
 import type { Juego } from "@/lib/data";
+import type { GameStats } from "@/lib/scores";
 
 const BTN_CLASS: Record<Juego["color"], string> = {
   cyan: "",
@@ -11,7 +12,14 @@ const BTN_CLASS: Record<Juego["color"], string> = {
   yellow: " yellow",
 };
 
-export function GameCard({ game }: { game: Juego }) {
+/** `stats` ausente (cargando, sin conexión o sin datos) muestra "—". */
+export function GameCard({
+  game,
+  stats,
+}: {
+  game: Juego;
+  stats?: GameStats;
+}) {
   const tiltRef = useRef<HTMLAnchorElement>(null);
 
   const onMove = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -48,7 +56,7 @@ export function GameCard({ game }: { game: Juego }) {
         <div className="row">
           <div className="score-badge">
             <span>MEJOR PUNTUACIÓN</span>
-            <b>{game.best.toLocaleString("es-ES")}</b>
+            <b>{stats && stats.plays > 0 ? stats.best.toLocaleString("es-ES") : "—"}</b>
           </div>
           <span className={"btn" + BTN_CLASS[game.color]}>JUGAR</span>
         </div>

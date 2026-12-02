@@ -3,8 +3,14 @@
 import { useMemo, useState } from "react";
 import { CATS, GAMES } from "@/lib/data";
 import { GameCard } from "@/components/game-card";
+import type { GameStats } from "@/lib/scores";
 
-export function Library() {
+/** `stats`: undefined = cargando, null = Supabase no responde. */
+export function Library({
+  stats,
+}: {
+  stats: Record<string, GameStats> | null | undefined;
+}) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<(typeof CATS)[number]>("TODOS");
 
@@ -50,7 +56,7 @@ export function Library() {
 
       <div className="av-grid">
         {filtered.map((g) => (
-          <GameCard key={g.id} game={g} />
+          <GameCard key={g.id} game={g} stats={stats?.[g.id]} />
         ))}
         {filtered.length === 0 && (
           <div

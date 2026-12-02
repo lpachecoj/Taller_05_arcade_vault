@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GAMES, seededScores } from "@/lib/data";
+import { GAMES } from "@/lib/data";
 import { Leaderboard } from "@/components/leaderboard";
+import { getGameRanking, getGameStats } from "@/lib/scores";
 
 export function generateStaticParams() {
   return GAMES.map((g) => ({ id: g.id }));
@@ -33,8 +34,6 @@ async function GameDetail({ params }: Pick<PageProps<"/juegos/[id]">, "params">)
   const game = GAMES.find((g) => g.id === id);
   if (!game) notFound();
 
-  const scores = seededScores(id.length * 17 + 3, 10);
-
   return (
     <div className="av-detail fade-in">
       <div>
@@ -51,19 +50,9 @@ async function GameDetail({ params }: Pick<PageProps<"/juegos/[id]">, "params">)
           <h2 className="neon-cyan">{game.title}</h2>
           <p>{game.long}</p>
           <div className="stat-strip">
-            <div>
-              <div className="l">Partidas</div>
-              <div className="v">{game.plays}</div>
-            </div>
-            <div>
-              <div className="l">Mejor global</div>
-              <div
-                className="v"
-                style={{ color: "var(--magenta)", textShadow: "0 0 6px rgba(255,0,110,0.5)" }}
-              >
-                {game.best.toLocaleString("es-ES")}
-              </div>
-            </div>
+            <Suspense fallback={<GameStatCells stats={undefined} />}>
+              <GameStatCellsLoader gameId={game.id} />
+            </Suspense>
             <div>
               <div className="l">Dificultad</div>
               <div
@@ -86,8 +75,48 @@ async function GameDetail({ params }: Pick<PageProps<"/juegos/[id]">, "params">)
       </div>
 
       <aside>
-        <Leaderboard scores={scores} />
+        <Suspense fallback={<Leaderboard rows={[]} loading />}>
+          <GameLeaderboard gameId={game.id} />
+        </Suspense>
       </aside>
     </div>
   );
+}
+
+// Lecturas dinámicas (sin caché): siempre frescas, dentro de <Suspense>.
+async function GameStatCellsLoader({ gameId }: { gameId: string }) {
+  const stats = await getGameStats();
+  return <GameStatCells stats={stats?.[gameId] ?? null} />;
+}
+
+/** `undefined` = cargando, `null` = no disponible. */
+function GameStatCells({
+  stats,
+}: {
+  stats: { plays: number; best: number } | null | undefined;
+}) {
+  const fmt = (n: number | undefined) =>
+    n === undefined ? "—" : n.toLocaleString("es-ES");
+  return (
+    <>
+      <div>
+        <div className="l">Partidas</div>
+        <div className="v">{fmt(stats?.plays)}</div>
+      </div>
+      <div>
+        <div className="l">Mejor global</div>
+        <div
+          className="v"
+          style={{ color: "var(--magenta)", textShadow: "0 0 6px rgba(255,0,110,0.5)" }}
+        >
+          {fmt(stats?.best)}
+        </div>
+      </div>
+    </>
+  );
+}
+
+async function GameLeaderboard({ gameId }: { gameId: string }) {
+  const rows = await getGameRanking(gameId, 10);
+  return <Leaderboard rows={rows} />;
 }
