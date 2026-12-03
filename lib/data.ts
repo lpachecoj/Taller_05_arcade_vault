@@ -99,6 +99,15 @@ export const GAMES: Juego[] = [
     cover: "cover-asteroids",
     color: "cyan",
   },
+  {
+    id: "torre-neon",
+    title: "TORRE NEÓN",
+    short: "Apila piezas de neón y limpia líneas antes de tocar el techo.",
+    long: "Ocho piezas de luz caen sobre una torre de 10 columnas; entre ellas, una tuerca hueca que no encaja en ningún manual. Rótalas, déjalas caer de golpe y completa líneas para subir de nivel. Cada 10 líneas la caída se acelera.",
+    cat: "PUZZLE",
+    cover: "cover-torre-neon",
+    color: "cyan",
+  },
 ];
 
 export const CATS = ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "VERSUS"] as const;

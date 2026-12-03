@@ -1,19 +1,11 @@
 "use client";
 
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
-import {
-  createAsteroidsEngine,
-  type AsteroidsCallbacks,
-  type AsteroidsEngine,
-} from "@/lib/games/asteroids/engine";
+import { createAsteroidsEngine } from "@/lib/games/asteroids/engine";
+import type { GameCallbacks, GameEngine, GameHandle } from "@/lib/games/types";
 
-export interface AsteroidsCanvasHandle {
-  restart(): void;
-  setPaused(paused: boolean): void;
-}
-
-interface AsteroidsCanvasProps extends AsteroidsCallbacks {
-  ref?: Ref<AsteroidsCanvasHandle>;
+interface AsteroidsCanvasProps extends GameCallbacks {
+  ref?: Ref<GameHandle>;
 }
 
 /**
@@ -29,10 +21,10 @@ export function AsteroidsCanvas({
   onGameOver,
 }: AsteroidsCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const engineRef = useRef<AsteroidsEngine | null>(null);
+  const engineRef = useRef<GameEngine | null>(null);
 
   // Siempre se invocan los callbacks más recientes sin recrear el motor.
-  const callbacksRef = useRef<AsteroidsCallbacks>({
+  const callbacksRef = useRef<GameCallbacks>({
     onScore,
     onLives,
     onLevel,

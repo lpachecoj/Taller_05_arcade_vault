@@ -5,11 +5,10 @@ import Link from "next/link";
 import type { Juego } from "@/lib/data";
 import { useSession } from "@/components/session-provider";
 import { submitScore } from "@/app/juegos/[id]/jugar/actions";
-import {
-  AsteroidsCanvas,
-  type AsteroidsCanvasHandle,
-} from "@/components/games/asteroids-canvas";
+import { GAME_REGISTRY } from "@/lib/games/registry";
+import type { GameHandle } from "@/lib/games/types";
 
+// Vidas fijas que muestra la simulación de los juegos no jugables
 const LIVES = 3;
 
 export function GamePlayer({ game }: { game: Juego }) {
@@ -22,47 +21,54 @@ export function GamePlayer({ game }: { game: Juego }) {
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
-  // Solo "asteroids" es jugable: vidas y nivel reales vienen del motor
-  const isAsteroids = game.id === "asteroids";
-  const [astLives, setAstLives] = useState(LIVES);
-  const [astLevel, setAstLevel] = useState(1);
-  const asteroidsRef = useRef<AsteroidsCanvasHandle>(null);
+  // Juegos con motor real (registro): vidas y nivel vienen del motor
+  const playable = GAME_REGISTRY[game.id];
+  const isPlayable = !!playable;
+  // Referencia estable del módulo (no se crea un componente durante el render)
+  const GameComponent = playable?.Component;
+  const [realLives, setRealLives] = useState(playable?.startLives ?? LIVES);
+  const [realLevel, setRealLevel] = useState(1);
+  const gameRef = useRef<GameHandle>(null);
   const screenRef = useRef<HTMLDivElement>(null);
 
   const name = nameEdit ?? user?.name ?? "INVITADO";
-  const level = isAsteroids ? astLevel : 1 + Math.floor(score / 2500);
-  const lives = isAsteroids ? astLives : LIVES;
+  const level = isPlayable ? realLevel : 1 + Math.floor(score / 2500);
+  const lives = isPlayable ? realLives : LIVES;
+  const livesText =
+    playable && !playable.usesLives ? "—" : "♥ ".repeat(lives).trim() || "—";
+  const levelText =
+    playable && !playable.usesLevel ? "—" : String(level).padStart(2, "0");
 
   // Pausa del motor: con PAUSA o con el modal de fin abiertos el juego está congelado
   useEffect(() => {
-    if (isAsteroids) asteroidsRef.current?.setPaused(paused || over);
-  }, [isAsteroids, paused, over]);
+    if (isPlayable) gameRef.current?.setPaused(paused || over);
+  }, [isPlayable, paused, over]);
 
   // Puntaje simulado (resto de juegos): Math.random solo corre dentro del efecto (cliente)
   useEffect(() => {
-    if (isAsteroids || over || paused) return;
+    if (isPlayable || over || paused) return;
     const t = setInterval(
       () => setScore((s) => s + Math.floor(10 + Math.random() * 90)),
       220,
     );
     return () => clearInterval(t);
-  }, [isAsteroids, over, paused]);
+  }, [isPlayable, over, paused]);
 
   // Tras pulsar un botón del HUD el foco vuelve al juego, para que Espacio no active el botón
   const refocusGame = () => {
-    if (isAsteroids) screenRef.current?.focus({ preventScroll: true });
+    if (isPlayable) screenRef.current?.focus({ preventScroll: true });
   };
 
   const restart = () => {
     setScore(0);
-    setAstLives(LIVES);
-    setAstLevel(1);
+    setRealLives(playable?.startLives ?? LIVES);
+    setRealLevel(1);
     setPaused(false);
     setOver(false);
     setSaved(false);
     setSaving(false);
     setSaveError(false);
-    asteroidsRef.current?.restart();
+    gameRef.current?.restart();
     refocusGame();
   };
 
@@ -97,11 +103,11 @@ export function GamePlayer({ game }: { game: Juego }) {
           </div>
           <div className="hud-stat lives">
             <div className="l">Vidas</div>
-            <div className="v">{"♥ ".repeat(lives).trim() || "—"}</div>
+            <div className="v">{livesText}</div>
           </div>
           <div className="hud-stat level">
             <div className="l">Nivel</div>
-            <div className="v">{String(level).padStart(2, "0")}</div>
+            <div className="v">{levelText}</div>
           </div>
         </div>
         <div className="hud-actions">
@@ -134,16 +140,16 @@ export function GamePlayer({ game }: { game: Juego }) {
       <div
         className="crt"
         ref={screenRef}
-        tabIndex={isAsteroids ? -1 : undefined}
-        style={isAsteroids ? { outline: "none" } : undefined}
+        tabIndex={isPlayable ? -1 : undefined}
+        style={isPlayable ? { outline: "none" } : undefined}
       >
         <div className="crt-screen">
-          {isAsteroids ? (
-            <AsteroidsCanvas
-              ref={asteroidsRef}
+          {GameComponent ? (
+            <GameComponent
+              ref={gameRef}
               onScore={setScore}
-              onLives={setAstLives}
-              onLevel={setAstLevel}
+              onLives={setRealLives}
+              onLevel={setRealLevel}
               onGameOver={(finalScore) => {
                 setScore(finalScore);
                 setOver(true);
@@ -159,7 +165,10 @@ export function GamePlayer({ game }: { game: Juego }) {
             </div>
           )}
           {paused && (
-            <div className="crt-content" style={{ background: "rgba(0,0,0,0.6)", zIndex: 5 }}>
+            <div
+              className="crt-content"
+              style={{ background: "rgba(0,0,0,0.6)", zIndex: 5 }}
+            >
               <div>
                 <div className="pixel neon-yellow" style={{ fontSize: 22 }}>
                   EN PAUSA
@@ -196,7 +205,9 @@ export function GamePlayer({ game }: { game: Juego }) {
               <div className="input-row">
                 <input
                   value={name}
-                  onChange={(e) => setNameEdit(e.target.value.toUpperCase().slice(0, 10))}
+                  onChange={(e) =>
+                    setNameEdit(e.target.value.toUpperCase().slice(0, 10))
+                  }
                   placeholder="TUS INICIALES"
                 />
                 <button

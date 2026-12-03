@@ -119,7 +119,7 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 ## Criterios de aceptación
 
 - [ ] `npm run build` termina sin errores de TypeScript y `npm run lint` sin errores.
-- [ ] `GAMES` tiene 9 entradas; `asteroids` es la última y `/games` muestra 9 tarjetas. El chip "SHOOTER" deja 3 (INVASORES, ROCAS, ASTEROIDS).
+- [ ] `GAMES` tiene 10 entradas; `asteroids` es la penúltima (le sigue `torre-neon`, SPEC 07) y `/games` muestra 10 tarjetas. El chip "SHOOTER" deja 3 (INVASORES, ROCAS, ASTEROIDS).
 - [ ] La Home sigue mostrando exactamente 6 mini-tarjetas y son las mismas de antes (`GAMES.slice(0, 6)`).
 - [ ] `/juegos/asteroids` y `/juegos/asteroids/jugar` responden 200; la tarjeta usa la portada `cover-asteroids`.
 - [ ] En `/juegos/asteroids/jugar` aparece un `<canvas>` de 800×600 lógicos en lugar de la arena decorativa y no hay incrementos automáticos de puntaje.

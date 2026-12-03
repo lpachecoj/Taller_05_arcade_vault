@@ -92,7 +92,7 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 ## Criterios de aceptación
 
 - [x] `npm run build` termina sin errores de TypeScript y `npm run lint` sin errores.
-- [x] `/` y `/games` responden 200; `/` muestra la Home y `/games` muestra la Biblioteca con 9 tarjetas.
+- [x] `/` y `/games` responden 200; `/` muestra la Home y `/games` muestra la Biblioteca con 10 tarjetas.
 - [x] La Home contiene, en orden: hero, "¿POR QUÉ ARCADE VAULT?", "JUEGOS DISPONIBLES AHORA", stats, "ACTIVIDAD EN VIVO", "PRECIOS" y "¿LISTO PARA JUGAR?".
 - [x] El hero muestra el título "EL ARCADE / CLÁSICO ESTÁ / DE VUELTA" y 8 siluetas decorativas con `aria-hidden="true"`.
 - [x] La sección de características muestra 4 tarjetas y la de juegos muestra exactamente 6 mini-tarjetas (los 6 primeros de `GAMES`).
