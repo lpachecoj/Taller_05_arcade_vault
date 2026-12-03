@@ -508,6 +508,14 @@ a { color: inherit; text-decoration: none; }
   filter: drop-shadow(0 0 4px rgba(255,0,110,0.55)) drop-shadow(0 0 6px rgba(0,245,255,0.35));
 }
 
+.cover-torre-neon { background: radial-gradient(circle at 50% 30%, #0a0630, #000); }
+.cover-torre-neon::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M86 10 V292 H314 V10' fill='none' stroke='%2300f5ff' stroke-opacity='0.35' stroke-width='2'/%3E%3Crect x='92' y='268' width='18' height='18' rx='2' fill='none' stroke='%2300f5ff' stroke-width='2'/%3E%3Crect x='114' y='268' width='18' height='18' rx='2' fill='none' stroke='%2300f5ff' stroke-width='2'/%3E%3Crect x='136' y='268' width='18' height='18' rx='2' fill='none' stroke='%2300f5ff' stroke-width='2'/%3E%3Crect x='158' y='268' width='18' height='18' rx='2' fill='none' stroke='%2300f5ff' stroke-width='2'/%3E%3Crect x='180' y='268' width='18' height='18' rx='2' fill='none' stroke='%23f5ff00' stroke-width='2'/%3E%3Crect x='202' y='268' width='18' height='18' rx='2' fill='none' stroke='%23f5ff00' stroke-width='2'/%3E%3Crect x='224' y='268' width='18' height='18' rx='2' fill='none' stroke='%2300ff88' stroke-width='2'/%3E%3Crect x='268' y='268' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2'/%3E%3Crect x='290' y='268' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2'/%3E%3Crect x='92' y='246' width='18' height='18' rx='2' fill='none' stroke='%2300f5ff' stroke-width='2'/%3E%3Crect x='114' y='246' width='18' height='18' rx='2' fill='none' stroke='%23f5ff00' stroke-width='2'/%3E%3Crect x='136' y='246' width='18' height='18' rx='2' fill='none' stroke='%23f5ff00' stroke-width='2'/%3E%3Crect x='158' y='246' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2'/%3E%3Crect x='180' y='246' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2'/%3E%3Crect x='202' y='246' width='18' height='18' rx='2' fill='none' stroke='%2300ff88' stroke-width='2'/%3E%3Crect x='224' y='246' width='18' height='18' rx='2' fill='none' stroke='%2300ff88' stroke-width='2'/%3E%3Crect x='268' y='246' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2'/%3E%3Crect x='114' y='224' width='18' height='18' rx='2' fill='none' stroke='%23f5ff00' stroke-width='2'/%3E%3Crect x='136' y='224' width='18' height='18' rx='2' fill='none' stroke='%2300ff88' stroke-width='2'/%3E%3Crect x='158' y='224' width='18' height='18' rx='2' fill='none' stroke='%2300ff88' stroke-width='2'/%3E%3Crect x='180' y='224' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2'/%3E%3Crect x='136' y='202' width='18' height='18' rx='2' fill='none' stroke='%2300ff88' stroke-width='2'/%3E%3Crect x='224' y='224' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2' stroke-dasharray='3 3' stroke-opacity='0.6'/%3E%3Crect x='246' y='224' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2' stroke-dasharray='3 3' stroke-opacity='0.6'/%3E%3Crect x='268' y='224' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2' stroke-dasharray='3 3' stroke-opacity='0.6'/%3E%3Crect x='246' y='246' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2' stroke-dasharray='3 3' stroke-opacity='0.6'/%3E%3Crect x='224' y='48' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2'/%3E%3Crect x='246' y='48' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2'/%3E%3Crect x='268' y='48' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2'/%3E%3Crect x='246' y='70' width='18' height='18' rx='2' fill='none' stroke='%23ff006e' stroke-width='2'/%3E%3Cpath d='M228 38 v-26 M255 32 v-34 M282 38 v-26' stroke='%23ff006e' stroke-opacity='0.45' stroke-width='1.6'/%3E%3Cg transform='translate(300 150) rotate(-14)'%3E%3Crect x='2' y='2' width='22' height='22' rx='2' fill='%2305050f' fill-opacity='0.7' stroke='%23e6e9ff' stroke-width='2.2'/%3E%3Crect x='28' y='2' width='22' height='22' rx='2' fill='%2305050f' fill-opacity='0.7' stroke='%23e6e9ff' stroke-width='2.2'/%3E%3Crect x='54' y='2' width='22' height='22' rx='2' fill='%2305050f' fill-opacity='0.7' stroke='%23e6e9ff' stroke-width='2.2'/%3E%3Crect x='2' y='28' width='22' height='22' rx='2' fill='%2305050f' fill-opacity='0.7' stroke='%23e6e9ff' stroke-width='2.2'/%3E%3Crect x='54' y='28' width='22' height='22' rx='2' fill='%2305050f' fill-opacity='0.7' stroke='%23e6e9ff' stroke-width='2.2'/%3E%3Crect x='2' y='54' width='22' height='22' rx='2' fill='%2305050f' fill-opacity='0.7' stroke='%23e6e9ff' stroke-width='2.2'/%3E%3Crect x='28' y='54' width='22' height='22' rx='2' fill='%2305050f' fill-opacity='0.7' stroke='%23e6e9ff' stroke-width='2.2'/%3E%3Crect x='54' y='54' width='22' height='22' rx='2' fill='%2305050f' fill-opacity='0.7' stroke='%23e6e9ff' stroke-width='2.2'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
+  filter: drop-shadow(0 0 4px rgba(0,245,255,0.5)) drop-shadow(0 0 6px rgba(255,0,110,0.35));
+}
+
 .cover-rana { background: linear-gradient(180deg,#001f2a,#0a0a18); }
 .cover-rana::after {
   content: "";
@@ -1306,3 +1314,60 @@ a { color: inherit; text-decoration: none; }
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 @keyframes spinpix { to { transform: rotate(360deg); } }
+
+/* ===== TORRE NEÓN: leyenda de controles (capa HTML sobre el canvas) ===== */
+.tn-stage {
+  position: relative;
+  container-type: inline-size; /* las unidades cqw siguen el ancho del juego */
+}
+/* Zona libre a la izquierda del pozo: x 0–260 de 800 (32,5 %); el pozo empieza en y 20 de 600 */
+.tn-controls {
+  position: absolute;
+  left: 3.5%;
+  top: 3.33%;
+  width: 25.5%;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: clamp(9px, 1.55cqw, 15px);
+  color: var(--ink-dim);
+}
+.tn-controls-title {
+  margin: 0 0 1.1em;
+  font-family: var(--pixel);
+  font-size: 0.82em;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  text-shadow: 0 0 6px rgba(0, 245, 255, 0.55);
+}
+.tn-controls dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85em 0.9em;
+  align-items: center;
+  margin: 0;
+}
+.tn-controls dt {
+  display: flex;
+  gap: 0.35em;
+}
+.tn-controls dd {
+  margin: 0;
+  color: var(--ink);
+}
+.tn-controls kbd {
+  display: inline-block;
+  min-width: 1.9em;
+  padding: 0.2em 0.45em;
+  border: 1px solid rgba(0, 245, 255, 0.55);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.95em;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink);
+  background: rgba(0, 245, 255, 0.06);
+  box-shadow: 0 0 6px rgba(0, 245, 255, 0.25), inset 0 -2px 0 rgba(0, 245, 255, 0.25);
+}
+@media (max-width: 639px) {
+  .tn-controls { display: none; }
+}

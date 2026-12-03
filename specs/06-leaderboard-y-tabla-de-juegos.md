@@ -166,7 +166,7 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 ## Criterios de aceptación
 
 - [ ] `npm run build` termina sin errores de TypeScript y `npm run lint` sin errores.
-- [ ] `list_tables` muestra `games` y `scores` en `public`, ambas con RLS activo; `games` tiene 9 filas con los mismos `id` que `GAMES`.
+- [ ] `list_tables` muestra `games` y `scores` en `public`, ambas con RLS activo; `games` tiene 10 filas con los mismos `id` que `GAMES`.
 - [ ] Un `INSERT`, `UPDATE` o `DELETE` directo sobre `scores` con el rol `anon` es rechazado; `submit_score` con datos válidos inserta una fila.
 - [ ] `submit_score` rechaza juego inexistente, nombre vacío o de más de 10 caracteres, y puntaje menor que 0 o mayor que 9.999.999. El nombre se guarda en mayúsculas y sin espacios en los extremos.
 - [ ] Con dos puntajes del mismo jugador en el mismo juego, `game_ranking` lo muestra una sola vez con el mayor; en un empate, primero el más antiguo.
@@ -177,14 +177,14 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 - [ ] Con Supabase inalcanzable (URL inválida en `.env.local`), guardar muestra el mensaje de error, el botón vuelve a habilitarse y no se muestra "PUNTUACIÓN GUARDADA".
 - [ ] `submitScore` con `score` negativo, decimal o `NaN`, o con nombre vacío, devuelve `{ ok: false, error: "invalido" }` sin llamar a la base.
 - [ ] Tras guardar un puntaje y navegar a `/salon` y a `/juegos/<id>`, la nueva marca aparece sin recargar el navegador (o, si la guía de Next obliga a otra cosa, queda anotado en Decisiones).
-- [ ] `/salon` muestra la pestaña GLOBAL primero, más 9 pestañas de juegos; con una pestaña sin puntajes se ve "AÚN NO HAY PUNTAJES" y no se rompe el podio.
+- [ ] `/salon` muestra la pestaña GLOBAL primero, más 10 pestañas de juegos; con una pestaña sin puntajes se ve "AÚN NO HAY PUNTAJES" y no se rompe el podio.
 - [ ] En `/salon`, el podio y la tabla de cada pestaña coinciden con `game_ranking` (top 10) y la pestaña GLOBAL con `global_ranking`.
 - [ ] Con sesión iniciada y el nombre en el top 50, `/salon` muestra "TU MEJOR MARCA" con su rango real; sin marca, el bloque no aparece.
 - [ ] `/juegos/asteroids` muestra el top 10 real, "Partidas" igual a `count(*)` de sus `scores` y "Mejor global" igual a su `max(score)`; sin puntajes, "Partidas" 0 y estado vacío en el ranking.
-- [ ] `/games` muestra en cada tarjeta la mejor marca real (`—` si no hay) y las 9 tarjetas siguen apareciendo.
+- [ ] `/games` muestra en cada tarjeta la mejor marca real (`—` si no hay) y las 10 tarjetas siguen apareciendo.
 - [ ] Sin las variables de Supabase, `/`, `/games`, `/salon`, `/juegos/asteroids` y `/juegos/asteroids/jugar` responden 200 con "RANKING NO DISPONIBLE" o `—`, sin error de servidor.
 - [ ] No quedan referencias a `av_scores`, `saveScore`, `seededScores`, `PuntuacionGuardada`, `.best` ni `.plays` de `Juego` en `app/`, `components/` ni `lib/`.
-- [ ] La Home sigue mostrando las mismas 6 mini-tarjetas y los 9 juegos mantienen su portada.
+- [ ] La Home sigue mostrando las mismas 6 mini-tarjetas y los 10 juegos mantienen su portada.
 - [ ] La consola no muestra errores de hidratación en `/salon`, `/games` ni `/juegos/asteroids`.
 - [ ] Los criterios de SPEC 01 sobre Salón y Detalle con puntajes mock, y el de SPEC 05 sobre guardado en `av_scores`, quedan reemplazados por referencias a esta spec.
 - [ ] No quedan filas de prueba (`player_name like 'TEST\_%'`) en `scores` tras la verificación.
