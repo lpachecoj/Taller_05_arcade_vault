@@ -41,6 +41,10 @@ Gestor de paquetes: npm.
 - Usa siempre `/frontend-design` para diseñar la interfaz de usuario.
 - `/nuevo-juego` (`.claude/skills/nuevo-juego/`): genera la spec de un juego jugable con leaderboard; no implementa. Solo la invoca el usuario. Su `contrato-motor.md` es la referencia para implementar motores.
 
+## Agentes
+
+- `game-planner` (`.claude/agents/game-planner.md`): recomienda qué juego añadir a continuación; no escribe specs ni código. Guarda lo sugerido en `.claude/agent-memory-local/game-planner/` (local, sin commitear).
+
 ## Herramientas del repo
 
 - **Hook PostToolUse** (`.claude/hooks/format-lint.mjs`): tras cada `Write`/`Edit` ejecuta Prettier (código y Markdown) y `eslint --fix` (código). Si quedan errores de lint, hay que corregirlos. Excluye `references/`.
