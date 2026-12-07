@@ -1,6 +1,6 @@
 # SPEC 03 — Acerca de y formulario de contacto con Resend
 
-> **Status:** aprobado
+> **Status:** implementado
 > **Depends on:** SPEC 01 (navbar, `app/globals.css`, estilos `.field`/`.btn`), SPEC 02 (`Reveal`, enlace "Inicio" del navbar, convención de metadatos)
 > **Date:** 2026-11-27
 > **Objective:** Implementar la página "Acerca de" idéntica a `references/templates/home-about/about.jsx`, con un formulario de contacto que envía el mensaje por correo mediante Resend desde una Server Action.
