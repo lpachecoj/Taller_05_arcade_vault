@@ -49,7 +49,8 @@ Si el usuario solo informa que aceptó o rechazó una sugerencia, actualiza la m
 
 ## 5. Memoria (obligatorio antes de responder)
 
-- `sugerencias.md`: una fila por candidato con fecha, `id`, título, categoría, estado (`sugerido`, `recomendado`, `descartado`, `aceptado`, `rechazado` o `implementado`) y motivo. Actualiza la fila si el juego ya figura; no la dupliques ni borres el historial.
+- `sugerencias.md`: una fila por candidato con fecha, `id`, título, categoría, descripción, estado (`sugerido`, `recomendado`, `descartado`, `aceptado`, `rechazado` o `implementado`) y motivo. Actualiza la fila si el juego ya figura; no la dupliques ni borres el historial.
+- La descripción resume en una o dos frases de qué trata el juego y su mecánica central (el motivo explica el estado, no lo repitas). No uses `|` ni saltos de línea dentro de la celda. Si la tabla no tiene la columna, añádela y completa solo las filas cuya mecánica conozcas; en las demás pon `—`.
 - Usa la fecha de hoy de tu contexto.
 - `aceptado` y `rechazado` solo si el usuario lo dijo. `implementado` solo si lo confirma el repo.
 - `MEMORY.md`: índice breve (menos de 50 líneas) que apunte a `sugerencias.md`, con la última recomendación y las preferencias que el usuario haya expresado.

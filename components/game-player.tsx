@@ -6,10 +6,28 @@ import type { Juego } from "@/lib/data";
 import { useSession } from "@/components/session-provider";
 import { submitScore } from "@/app/juegos/[id]/jugar/actions";
 import { GAME_REGISTRY } from "@/lib/games/registry";
-import type { GameHandle } from "@/lib/games/types";
+import {
+  DEFAULT_SKIN,
+  SKIN_IDS,
+  type GameHandle,
+  type SkinId,
+} from "@/lib/games/types";
 
 // Vidas fijas que muestra la simulación de los juegos no jugables
 const LIVES = 3;
+
+// Etiqueta y muestra de color de cada skin en el selector (solo presentación)
+const SKIN_OPTIONS: Record<SkinId, { label: string; swatch: string[] }> = {
+  neon: { label: "Neón", swatch: ["#00f5ff", "#ff006e", "#f5ff00"] },
+  retro: { label: "Retro", swatch: ["#33ff33", "#ffb000", "#4dc3ff"] },
+  clasico: { label: "Clásico", swatch: ["#ffffff", "#bdbdbd", "#707070"] },
+};
+
+const skinKey = (gameId: string) => `av_skin_${gameId}`;
+
+function isSkinId(value: string | null): value is SkinId {
+  return SKIN_IDS.some((s) => s === value);
+}
 
 export function GamePlayer({ game }: { game: Juego }) {
   const { user } = useSession();
@@ -28,6 +46,7 @@ export function GamePlayer({ game }: { game: Juego }) {
   const GameComponent = playable?.Component;
   const [realLives, setRealLives] = useState(playable?.startLives ?? LIVES);
   const [realLevel, setRealLevel] = useState(1);
+  const [skin, setSkin] = useState<SkinId>(DEFAULT_SKIN);
   const gameRef = useRef<GameHandle>(null);
   const screenRef = useRef<HTMLDivElement>(null);
 
@@ -38,6 +57,29 @@ export function GamePlayer({ game }: { game: Juego }) {
     playable && !playable.usesLives ? "—" : "♥ ".repeat(lives).trim() || "—";
   const levelText =
     playable && !playable.usesLevel ? "—" : String(level).padStart(2, "0");
+
+  // Skin guardada: se lee tras montar (evita desajuste de hidratación); inválida → neón
+  const hasSkins = !!playable?.skins;
+  useEffect(() => {
+    if (!hasSkins) return;
+    try {
+      const saved = localStorage.getItem(skinKey(game.id));
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage solo existe en el cliente
+      setSkin(isSkinId(saved) ? saved : DEFAULT_SKIN);
+    } catch {
+      /* localStorage no disponible: se queda neón */
+    }
+  }, [hasSkins, game.id]);
+
+  const chooseSkin = (next: SkinId) => {
+    setSkin(next);
+    try {
+      localStorage.setItem(skinKey(game.id), next);
+    } catch {
+      /* sin persistencia */
+    }
+    refocusGame();
+  };
 
   // Pausa del motor: con PAUSA o con el modal de fin abiertos el juego está congelado
   useEffect(() => {
@@ -109,6 +151,36 @@ export function GamePlayer({ game }: { game: Juego }) {
             <div className="l">Nivel</div>
             <div className="v">{levelText}</div>
           </div>
+          {hasSkins && (
+            <div className="hud-stat">
+              <div className="l" id="skin-label">
+                Skin
+              </div>
+              <div
+                className="skin-picker"
+                role="radiogroup"
+                aria-labelledby="skin-label"
+              >
+                {SKIN_IDS.map((id) => (
+                  <label key={id} className="skin-opt">
+                    <input
+                      type="radio"
+                      name={`skin-${game.id}`}
+                      value={id}
+                      checked={skin === id}
+                      onChange={() => chooseSkin(id)}
+                    />
+                    <span className="skin-sw" aria-hidden="true">
+                      {SKIN_OPTIONS[id].swatch.map((c) => (
+                        <i key={c} style={{ background: c }} />
+                      ))}
+                    </span>
+                    {SKIN_OPTIONS[id].label}
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
         <div className="hud-actions">
           <button
@@ -147,6 +219,7 @@ export function GamePlayer({ game }: { game: Juego }) {
           {GameComponent ? (
             <GameComponent
               ref={gameRef}
+              skin={hasSkins ? skin : undefined}
               onScore={setScore}
               onLives={setRealLives}
               onLevel={setRealLevel}

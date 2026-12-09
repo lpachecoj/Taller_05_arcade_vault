@@ -44,6 +44,8 @@ Gestor de paquetes: npm.
 ## Agentes
 
 - `game-planner` (`.claude/agents/game-planner.md`): recomienda qué juego añadir a continuación; no escribe specs ni código. Guarda lo sugerido en `.claude/agent-memory-local/game-planner/` (local, sin commitear).
+- `game-jam` (`.claude/agents/game-jam.md`): dado un tema, concibe un juego y escribe 3 specs alternativas en `specs/game-jam/<game-id>/` (`01-…`, `02-…`, `03-…` y `README.md`); no implementa.
+- `skin-designer` (`.claude/agents/skin-designer.md`): audita que cada juego jugable tenga las skins neón, retro y clásico; si falta alguna, escribe (o reutiliza) la spec, la implementa en una rama `spec-NN-…` sin commits y verifica con tsc, lint, build, contraste y Playwright.
 
 ## Herramientas del repo
 

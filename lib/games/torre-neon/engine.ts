@@ -10,7 +10,12 @@
  *   Solo cambian la presentación (celdas de 28 px, canvas 800×600, neón) y el tope de dt.
  */
 
-import type { GameCallbacks, GameEngine } from "@/lib/games/types";
+import {
+  DEFAULT_SKIN,
+  type GameCallbacks,
+  type GameEngine,
+  type SkinId,
+} from "@/lib/games/types";
 
 // ── Constantes de juego (sin cambios respecto al original) ────────────────────
 const COLS = 10;
@@ -93,7 +98,7 @@ const GAME_KEYS = new Set([
   "Space",
 ]);
 
-// ── Paleta neón (tokens del vault, con respaldo) ──────────────────────────────
+// ── Paletas por skin (SPEC 08) ────────────────────────────────────────────────
 interface Palette {
   bg: string;
   grid: string;
@@ -101,6 +106,8 @@ interface Palette {
   preview: string;
   /** Color por tipo de pieza (índices 1–8). */
   piece: string[];
+  /** shadowBlur de celdas (los marcos usan glow + 2). */
+  glow: number;
 }
 
 function readToken(
@@ -111,7 +118,48 @@ function readToken(
   return styles.getPropertyValue(name).trim() || fallback;
 }
 
-function readPalette(): Palette {
+/** neon: tokens del vault (con respaldo hex); retro y clasico: constantes sin lectura del DOM. */
+function getPalette(skin: SkinId): Palette {
+  if (skin === "retro") {
+    return {
+      bg: "#0a0f0a",
+      grid: "rgba(51, 255, 51, 0.08)",
+      well: "#33ff33",
+      preview: "#ffb000",
+      piece: [
+        "",
+        "#4dc3ff",
+        "#ffe14d",
+        "#c77dff",
+        "#33ff33",
+        "#ff4d4d",
+        "#3d7bff",
+        "#ff9a1f",
+        "#f2f2f2",
+      ],
+      glow: 0,
+    };
+  }
+  if (skin === "clasico") {
+    return {
+      bg: "#060606",
+      grid: "rgba(255, 255, 255, 0.06)",
+      well: "#e0e0e0",
+      preview: "#9e9e9e",
+      piece: [
+        "",
+        "#ffffff",
+        "#dcdcdc",
+        "#bdbdbd",
+        "#9e9e9e",
+        "#858585",
+        "#707070",
+        "#ececec",
+        "#ffffff",
+      ],
+      glow: 0,
+    };
+  }
   const styles = getComputedStyle(document.documentElement);
   const cyan = readToken(styles, "--cyan", "#00f5ff");
   const magenta = readToken(styles, "--magenta", "#ff006e");
@@ -125,6 +173,7 @@ function readPalette(): Palette {
     preview: magenta,
     // I y J cyan, O y L amarillo, T y Z magenta, S verde, N (tuerca) ink
     piece: ["", cyan, yellow, magenta, green, magenta, cyan, yellow, ink],
+    glow: 10,
   };
 }
 
@@ -177,6 +226,7 @@ function dropIntervalFor(level: number): number {
 export function createTorreNeonEngine(
   canvas: HTMLCanvasElement,
   callbacks: GameCallbacks,
+  options: { skin?: SkinId } = {},
 ): GameEngine {
   const ctx = canvas.getContext("2d");
   if (!ctx)
@@ -184,7 +234,7 @@ export function createTorreNeonEngine(
       "TORRE NEÓN: no se pudo obtener el contexto 2D del canvas.",
     );
 
-  const pal = readPalette();
+  let pal = getPalette(options.skin ?? DEFAULT_SKIN);
 
   let board: Board = createBoard();
   let current: Piece = randomPiece();
@@ -330,7 +380,7 @@ export function createTorreNeonEngine(
     const color = pal.piece[type];
     ctx.globalAlpha = alpha;
     ctx.shadowColor = color;
-    ctx.shadowBlur = glow ? 10 : 0;
+    ctx.shadowBlur = glow ? pal.glow : 0;
     ctx.fillStyle = color;
     ctx.fillRect(px + 1, py + 1, BLOCK - 2, BLOCK - 2);
     // brillo superior (como el original)
@@ -370,7 +420,7 @@ export function createTorreNeonEngine(
     ctx.strokeStyle = color;
     ctx.lineWidth = 2;
     ctx.shadowColor = color;
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = pal.glow + 2;
     ctx.strokeRect(x - 3, y - 3, w + 6, h + 6);
     ctx.restore();
   }
@@ -538,6 +588,11 @@ export function createTorreNeonEngine(
     lastTime = null; // evita un salto de dt al reanudar
   }
 
+  function setSkin(skin: SkinId) {
+    pal = getPalette(skin);
+    draw(); // redibuja también en pausa o tras el fin; no toca el estado de juego
+  }
+
   function stop() {
     running = false;
     cancelAnimationFrame(rafId);
@@ -545,5 +600,5 @@ export function createTorreNeonEngine(
     removeListeners();
   }
 
-  return { start, restart, setPaused, stop };
+  return { start, restart, setPaused, stop, setSkin };
 }

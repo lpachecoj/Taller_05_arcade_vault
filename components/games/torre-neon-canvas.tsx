@@ -2,7 +2,13 @@
 
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { createTorreNeonEngine } from "@/lib/games/torre-neon/engine";
-import type { GameCallbacks, GameEngine, GameHandle } from "@/lib/games/types";
+import {
+  DEFAULT_SKIN,
+  type GameCallbacks,
+  type GameEngine,
+  type GameHandle,
+  type SkinId,
+} from "@/lib/games/types";
 
 /** Teclas disponibles (mismas que maneja el motor). */
 const CONTROLS: { keys: string[]; action: string }[] = [
@@ -14,6 +20,7 @@ const CONTROLS: { keys: string[]; action: string }[] = [
 
 interface TorreNeonCanvasProps extends GameCallbacks {
   ref?: Ref<GameHandle>;
+  skin?: SkinId;
 }
 
 /**
@@ -27,6 +34,7 @@ export function TorreNeonCanvas({
   onLives,
   onLevel,
   onGameOver,
+  skin = DEFAULT_SKIN,
 }: TorreNeonCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<GameEngine | null>(null);
@@ -42,6 +50,13 @@ export function TorreNeonCanvas({
     callbacksRef.current = { onScore, onLives, onLevel, onGameOver };
   });
 
+  // La skin se lee al crear el motor; los cambios posteriores van por setSkin (sin reiniciar).
+  const skinRef = useRef<SkinId>(skin);
+  useEffect(() => {
+    skinRef.current = skin;
+    engineRef.current?.setSkin?.(skin);
+  }, [skin]);
+
   useImperativeHandle(
     ref,
     () => ({
@@ -55,12 +70,16 @@ export function TorreNeonCanvas({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const engine = createTorreNeonEngine(canvas, {
-      onScore: (v) => callbacksRef.current.onScore(v),
-      onLives: (v) => callbacksRef.current.onLives(v),
-      onLevel: (v) => callbacksRef.current.onLevel(v),
-      onGameOver: (v) => callbacksRef.current.onGameOver(v),
-    });
+    const engine = createTorreNeonEngine(
+      canvas,
+      {
+        onScore: (v) => callbacksRef.current.onScore(v),
+        onLives: (v) => callbacksRef.current.onLives(v),
+        onLevel: (v) => callbacksRef.current.onLevel(v),
+        onGameOver: (v) => callbacksRef.current.onGameOver(v),
+      },
+      { skin: skinRef.current },
+    );
     engineRef.current = engine;
     engine.start();
 
