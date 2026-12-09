@@ -3,6 +3,11 @@
  * Generaliza los tipos que introdujo Asteroids en SPEC 05.
  */
 
+/** Skins visuales de los juegos jugables (SPEC 08). `neon` es la skin por defecto. */
+export type SkinId = "neon" | "retro" | "clasico";
+export const SKIN_IDS: readonly SkinId[] = ["neon", "retro", "clasico"];
+export const DEFAULT_SKIN: SkinId = "neon";
+
 export interface GameCallbacks {
   onScore(score: number): void;
   /** Juegos sin vidas: no se llama. */
@@ -21,6 +26,8 @@ export interface GameEngine {
   setPaused(paused: boolean): void;
   /** Cancela requestAnimationFrame y quita los listeners. */
   stop(): void;
+  /** Opcional: cambia la skin en caliente sin reiniciar la partida. */
+  setSkin?(skin: SkinId): void;
 }
 
 /** Lo que el componente canvas expone a GamePlayer mediante `ref`. */

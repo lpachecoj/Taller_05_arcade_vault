@@ -43,3 +43,6 @@ next-env.d.ts
 
 # playwright MCP
 .playwright-mcp/
+
+# memoria local de subagentes
+.claude/agent-memory-local/
