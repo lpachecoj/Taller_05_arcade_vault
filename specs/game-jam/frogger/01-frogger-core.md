@@ -1,6 +1,6 @@
 # SPEC — Frogger: integración core del juego
 
-> **Estado:** Aprobado
+> **Estado:** Implementada
 > **Depende de:** 06-games-table-leaderboard-supabase
 > **Fecha:** 2026-05-20
 > **Objetivo:** Integrar Frogger (canvas puro, construido desde cero) como juego jugable en Arcade Vault con ID `frogger`, conectando score, vidas, nivel y game over con el HUD React y la play-page dedicada.
@@ -15,7 +15,7 @@
 - Crear `components/games/FroggerGame.tsx` — componente React `"use client"` que encapsula el canvas principal (480 × 640 px). Acepta props: `paused`, `onScoreChange`, `onLivesChange`, `onLevelChange`, `onGameOver`.
 - Game loop construido desde cero en el componente: cuadrícula de 16 columnas × 14 filas de 40 × 40 px. El mapa vertical se divide en tres zonas fijas: zona segura inferior (fila 13 — base de inicio), zona de carretera (filas 12–8, 5 carriles de tráfico), zona de río (filas 7–2, 6 carriles fluviales) y zona de metas (fila 1, 5 bocas destino).
 - Entidades de carretera: coches y camiones de distintas longitudes (1–3 celdas), velocidades y direcciones por carril; se mueven horizontalmente en loop continuo; colisión con la rana es letal.
-- Entidades de río: troncos (longitud 2–4 celdas) y tortugas (grupos de 2–3) por carril; se mueven horizontalmente. La rana sólo sobrevive en el río si está encima de un tronco o tortugas visibles; si cae al agua, muere. Las tortugas pueden sumergirse periódicamente (fase visible → bajo el agua → visible); mientras están bajo el agua no sirven de apoyo.
+- Entidades de río: troncos (longitud 2–4 celdas) y tortugas (grupos de 2–3) por carril; se mueven horizontalmente. La rana sólo sobrevive en el río si está encima de un tronco o tortugas visibles; si cae al agua, muere. Las tortugas pueden sumergirse periódicamente (fase visible → bajo el agua → visible); mientras están bajo el agua no sirven de apoyo. Antes de sumergirse, el grupo parpadea durante el último segundo de su fase visible como aviso; el parpadeo es solo visual y siguen dando apoyo hasta que se sumergen.
 - Movimiento de la rana: basado en saltos discretos de 1 celda (40 px) en 4 direcciones (↑ ↓ ← →); cada pulsación desplaza la rana exactamente una celda tras completar una animación de salto de 120 ms. La rana no puede moverse fuera de los bordes laterales.
 - Condición de meta alcanzada: la rana llega a una de las 5 bocas destino de la fila superior (cada boca ocupa 2 columnas de las 16). Una boca ya ocupada no puede volver a usarse en la misma ronda. Al rellenar las 5 bocas se completa la ronda y comienza la siguiente.
 - Condición de muerte: (a) colisión con vehículo, (b) caída al agua, (c) sumergirse la tortuga bajo la rana, (d) salir por los bordes izquierdo/derecho del río, (e) agotar el temporizador de ronda (15 s iniciales reducidos en niveles altos).
@@ -103,7 +103,7 @@ No se introducen nuevas tablas ni tipos TypeScript — se reutilizan `GameRow` y
    Tipos locales (no exportados):
 
    ```ts
-   type Direction = 'up' | 'down' | 'left' | 'right';
+   type Direction = "up" | "down" | "left" | "right";
    interface Lane {
      row: number;
      speed: number;
@@ -113,7 +113,7 @@ No se introducen nuevas tablas ni tipos TypeScript — se reutilizan `GameRow` y
    interface Entity {
      col: number;
      width: number;
-     type: 'car' | 'truck' | 'log' | 'turtle';
+     type: "car" | "truck" | "log" | "turtle";
      submerged?: boolean;
    }
    interface Frog {
@@ -144,7 +144,7 @@ No se introducen nuevas tablas ni tipos TypeScript — se reutilizan `GameRow` y
 
    - `draw()`:
      - Fondo por zonas: negro para carretera, azul oscuro para río, verde oscuro para filas seguras, verde claro para bocas destino.
-     - Dibujar entidades de cada carril: coches (rectángulo rojo/amarillo/azul con ruedas circulares), camiones (rectángulo gris con cabina diferenciada), troncos (rectángulo marrón con textura de líneas), tortugas visibles (círculo verde con patrón de escamas), tortugas sumergidas (contorno semitransparente).
+     - Dibujar entidades de cada carril: coches (rectángulo rojo/amarillo/azul con ruedas circulares), camiones (rectángulo gris con cabina diferenciada), troncos (rectángulo marrón con textura de líneas), tortugas visibles (círculo verde con patrón de escamas), tortugas a punto de sumergirse (mismo dibujo alternando entre normal y muy tenue cada 120 ms durante el último segundo de la fase visible), tortugas sumergidas (contorno semitransparente).
      - Dibujar rana: cuerpo verde brillante (elipse 28×24 px) con ojos blancos/negros (dos círculos), patas extendidas durante animación de salto.
      - Dibujar bocas destino: rectángulo de meta verde oscuro con borde dorado; si ocupada, dibujar silueta de rana dentro.
      - HUD interno: score top-left (fuente blanca 16 px), nivel top-center, iconos de rana top-right (un círculo verde por vida), barra de tiempo (rectángulo en fila 0, anchura proporcional al tiempo restante, color verde → amarillo → rojo).
@@ -193,6 +193,7 @@ No se introducen nuevas tablas ni tipos TypeScript — se reutilizan `GameRow` y
 - [ ] Los coches y camiones se mueven horizontalmente en loop por sus carriles; se reintroducen por el lado opuesto al salir.
 - [ ] Los troncos y tortugas se mueven horizontalmente en loop por sus carriles.
 - [ ] Las tortugas alternan entre visible y sumergida con el ciclo definido.
+- [ ] Las tortugas parpadean durante el último segundo antes de sumergirse y siguen dando apoyo hasta que se sumergen.
 - [ ] La rana muere al ser alcanzada por un vehículo de carretera.
 - [ ] La rana muere al caer al agua (no estar sobre tronco ni tortugas visibles).
 - [ ] La rana muere cuando la tortuga que la soporta se sumerge.
@@ -231,6 +232,8 @@ No se introducen nuevas tablas ni tipos TypeScript — se reutilizan `GameRow` y
 - **Sí: 3 vidas** — Frogger original arranca con 3 vidas. `onLivesChange` notifica cada pérdida. Razón: fiel a la mecánica clásica; coherente con Arkanoid y Space Invaders.
 
 - **Sí: Tortugas con ciclo de inmersión** — alternan entre soporte y peligro con temporizador independiente por grupo. Razón: mecánica diferenciadora de Frogger respecto a un río de sólo troncos; añade gestión de riesgo sin complejidad de implementación excesiva.
+
+- **Sí: Parpadeo de aviso antes de sumergirse** — durante el último segundo de la fase visible las tortugas alternan entre normal y muy tenue cada 120 ms, sin cambiar el apoyo. Razón: el jugador necesita saber si aún hay tiempo de saltar o debe abandonar las tortugas; se añadió tras revisar la implementación y se aplica igual en las tres skins.
 
 - **Sí: Temporizador de ronda** — 15 s iniciales, decrementados en niveles altos. La muerte por tiempo añade urgencia. Razón: mecánica original de Frogger; impide que el jugador espere indefinidamente en la zona segura.
 

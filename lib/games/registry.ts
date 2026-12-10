@@ -3,6 +3,7 @@ import type { ComponentType, Ref } from "react";
 import type { GameCallbacks, GameHandle, SkinId } from "@/lib/games/types";
 import { AsteroidsCanvas } from "@/components/games/asteroids-canvas";
 import { TorreNeonCanvas } from "@/components/games/torre-neon-canvas";
+import { FroggerCanvas } from "@/components/games/frogger-canvas";
 
 export interface PlayableGame {
   Component: ComponentType<
@@ -25,11 +26,19 @@ export const GAME_REGISTRY: Partial<Record<string, PlayableGame>> = {
     startLives: 3,
     usesLives: true,
     usesLevel: true,
+    skins: true,
   },
   "torre-neon": {
     Component: TorreNeonCanvas,
     startLives: 0,
     usesLives: false,
+    usesLevel: true,
+    skins: true,
+  },
+  frogger: {
+    Component: FroggerCanvas,
+    startLives: 3,
+    usesLives: true,
     usesLevel: true,
     skins: true,
   },
