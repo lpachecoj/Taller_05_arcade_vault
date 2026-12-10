@@ -40,13 +40,13 @@ Gestor de paquetes: npm.
 
 - Usa siempre `/frontend-design` para diseñar la interfaz de usuario.
 - `/nuevo-juego` (`.claude/skills/nuevo-juego/`): genera la spec de un juego jugable con leaderboard; no implementa. Solo la invoca el usuario. Su `contrato-motor.md` es la referencia para implementar motores.
-- `/spec-impl-gam` (`.claude/skills/spec-impl-gam/`): igual que `/spec-impl` (lee y sigue su skill de usuario) y, al terminar el último paso, lanza el agente `skin-designer` en la misma rama `spec-NN-slug`, sin commits. Solo la invoca el usuario.
+- `/spec-impl-game` (`.claude/skills/spec-impl-game/`): igual que `/spec-impl` (lee y sigue su skill de usuario) y, al terminar el último paso, lanza el agente `skin-designer` pasándole el id del juego implementado, en la misma rama `spec-NN-slug`, sin commits. Solo la invoca el usuario.
 
 ## Agentes
 
 - `game-planner` (`.claude/agents/game-planner.md`): recomienda qué juego añadir a continuación; no escribe specs ni código. Guarda lo sugerido en `.claude/agent-memory-local/game-planner/` (local, sin commitear).
 - `game-jam` (`.claude/agents/game-jam.md`): dado un tema, concibe un juego y escribe 3 specs alternativas en `specs/game-jam/<game-id>/` (`01-…`, `02-…`, `03-…` y `README.md`); no implementa.
-- `skin-designer` (`.claude/agents/skin-designer.md`): audita que cada juego jugable tenga las skins neón, retro y clásico; si falta alguna, escribe (o reutiliza) la spec, la implementa en una rama `spec-NN-…` sin commits y verifica con tsc, lint, build, contraste y Playwright.
+- `skin-designer` (`.claude/agents/skin-designer.md`): audita un único juego jugable, cuyo id hay que indicarle (sin id no actúa), para que tenga las skins neón, retro y clásico; si falta alguna, escribe (o reutiliza) la spec, la implementa en una rama `spec-NN-…` sin commits y verifica con tsc, lint, build, contraste y Playwright.
 
 ## Herramientas del repo
 
