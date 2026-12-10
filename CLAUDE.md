@@ -4,10 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado del proyecto
 
-Arcade Vault es una plataforma para jugar online y competir por puntos (App Router, TypeScript, interfaz en español). Specs 01–07 implementadas:
+Arcade Vault es una plataforma para jugar online y competir por puntos (App Router, TypeScript, interfaz en español). Specs 01–09 y `specs/game-jam/frogger/01-frogger-core.md` implementadas:
 
 - **Pantallas:** Home (`/`), Biblioteca (`/games`), Detalle (`/juegos/[id]`), Reproductor (`/juegos/[id]/jugar`), Salón de la Fama (`/salon`), Acceso (`/acceso`) y Acerca de (`/about`).
-- **Juegos reales:** `asteroids` y `torre-neon`. El resto de `GAMES` (10 en total, `lib/data.ts`) son mock y el reproductor los simula.
+- **Juegos reales:** `asteroids`, `torre-neon` y `frogger`, los tres con skins neón, retro y clásico. El resto de `GAMES` (11 en total, `lib/data.ts`) son mock y el reproductor los simula; `ranaria` es un mock de tipo Frogger independiente de `frogger`.
 - **Leaderboard:** por juego y global en Supabase.
 - **Contacto:** formulario de `/about` que envía correo con Resend mediante Server Action.
 - **Sesión:** no hay auth real; `av_user` es solo un nombre en `localStorage` (`components/session-provider.tsx`).
@@ -65,7 +65,9 @@ Gestor de paquetes: npm.
 - Cada juego: motor sin React en `lib/games/<id>/engine.ts` + componente `components/games/<id>-canvas.tsx` + entrada en `lib/games/registry.ts`.
 - `components/game-player.tsx` busca en el registro por `game.id`. El HUD, la pausa y el fin de partida son de React, no del canvas.
 - Sin sonido, assets ni controles táctiles.
-- Un juego nuevo necesita además su entrada al final de `GAMES`, la portada `.cover-<id>` en `app/globals.css` y una migración que lo inserte en `public.games`.
+- Un juego nuevo necesita además su entrada al final de `GAMES`, la portada `.cover-<id>` en `app/globals.css` y una migración que lo inserte en `public.games`. La migración solo lleva `id`, `title`, `cat` y `color`, y `color` debe ser `cyan`, `magenta`, `yellow` o `green` (CHECK de la tabla).
+- **Skins** (specs 08 y 09): todo juego jugable debe traer las 3 skins (`SkinId` en `lib/games/types.ts`). El motor define `getPalette(skin)` y `setSkin` en caliente, y el registro declara `skins: true` para que el reproductor muestre el selector (se guarda en `av_skin_<id>`).
+- **Frogger** (`lib/games/frogger/engine.ts`): el canvas es 640×560 (8:7) y se centra a alto completo dentro del marco 4:3 del reproductor, porque `.crt-screen` recorta lo que sobresale. Las tortugas parpadean el último segundo antes de sumergirse.
 
 ### Supabase
 

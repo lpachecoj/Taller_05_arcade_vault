@@ -7,6 +7,8 @@
  *   y los muestra React.
  */
 
+import { DEFAULT_SKIN, type SkinId } from "@/lib/games/types";
+
 export interface AsteroidsCallbacks {
   onScore(score: number): void;
   onLives(lives: number): void;
@@ -23,6 +25,8 @@ export interface AsteroidsEngine {
   setPaused(paused: boolean): void;
   /** Cancela requestAnimationFrame y quita los listeners. */
   stop(): void;
+  /** Cambia la skin en caliente sin reiniciar la partida (SPEC 09). */
+  setSkin(skin: SkinId): void;
 }
 
 // ── Constantes ────────────────────────────────────────────────────────────────
@@ -51,7 +55,7 @@ const GAME_KEYS = new Set([
   "Space",
 ]);
 
-// ── Paleta neón (tokens del vault, con respaldo) ──────────────────────────────
+// ── Paletas por skin (SPEC 09) ────────────────────────────────────────────────
 interface Palette {
   bg: string;
   ship: string;
@@ -61,6 +65,8 @@ interface Palette {
   powerUp: string;
   particle: string;
   flame: string;
+  /** Base del shadowBlur (nave y power-up usan glow + 2; el texto del power-up, glow - 2). */
+  glow: number;
 }
 
 function readToken(
@@ -71,7 +77,32 @@ function readToken(
   return styles.getPropertyValue(name).trim() || fallback;
 }
 
-function readPalette(): Palette {
+/** neon: tokens del vault (con respaldo hex); retro y clasico: constantes sin lectura del DOM. */
+function getPalette(skin: SkinId): Palette {
+  if (skin === "retro") {
+    return {
+      bg: "#0a0f0a",
+      ship: "#33ff33",
+      bullet: "#f2f2f2",
+      asteroid: ["#4dc3ff", "#ff4d4d", "#ffb000", "#4dc3ff"],
+      powerUp: "#c77dff",
+      particle: "#ffb000",
+      flame: "#ff9a1f",
+      glow: 0,
+    };
+  }
+  if (skin === "clasico") {
+    return {
+      bg: "#060606",
+      ship: "#ffffff",
+      bullet: "#ffffff",
+      asteroid: ["#858585", "#bdbdbd", "#9e9e9e", "#858585"],
+      powerUp: "#e0e0e0",
+      particle: "#bdbdbd",
+      flame: "#dcdcdc",
+      glow: 0,
+    };
+  }
   const styles = getComputedStyle(document.documentElement);
   const cyan = readToken(styles, "--cyan", "#00f5ff");
   const magenta = readToken(styles, "--magenta", "#ff006e");
@@ -85,6 +116,7 @@ function readPalette(): Palette {
     powerUp: cyan,
     particle: yellow,
     flame: yellow,
+    glow: 8,
   };
 }
 
@@ -99,7 +131,7 @@ type Ctx = CanvasRenderingContext2D;
 
 function glow(ctx: Ctx, color: string, blur: number) {
   ctx.shadowColor = color;
-  ctx.shadowBlur = blur;
+  ctx.shadowBlur = Math.max(0, blur);
 }
 
 // ── Entidades ─────────────────────────────────────────────────────────────────
@@ -130,7 +162,7 @@ class Bullet {
   draw(ctx: Ctx, pal: Palette) {
     ctx.save();
     ctx.fillStyle = pal.bullet;
-    glow(ctx, pal.bullet, 8);
+    glow(ctx, pal.bullet, pal.glow);
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
     ctx.fill();
@@ -194,7 +226,7 @@ class Asteroid {
     ctx.strokeStyle = color;
     ctx.lineWidth = 1.5;
     ctx.lineJoin = "round";
-    glow(ctx, color, 8);
+    glow(ctx, color, pal.glow);
     ctx.beginPath();
     ctx.moveTo(this.verts[0][0], this.verts[0][1]);
     for (let i = 1; i < this.verts.length; i++)
@@ -235,7 +267,7 @@ class PowerUp {
     if (this.ttl < 2 && Math.floor(this.ttl * 8) % 2 === 0) return;
     const pulse = 0.85 + Math.sin((clock * 1000) / 150) * 0.15;
     ctx.save();
-    glow(ctx, pal.powerUp, 10);
+    glow(ctx, pal.powerUp, pal.glow + 2);
     ctx.translate(this.x, this.y);
     ctx.rotate(Math.PI / 4);
     ctx.strokeStyle = pal.powerUp;
@@ -246,7 +278,7 @@ class PowerUp {
 
     ctx.save();
     ctx.fillStyle = pal.powerUp;
-    glow(ctx, pal.powerUp, 6);
+    glow(ctx, pal.powerUp, pal.glow - 2);
     ctx.font = "bold 12px monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -342,7 +374,7 @@ class Ship {
     ctx.strokeStyle = pal.ship;
     ctx.lineWidth = 1.5;
     ctx.lineJoin = "round";
-    glow(ctx, pal.ship, 10);
+    glow(ctx, pal.ship, pal.glow + 2);
 
     // Silueta clásica: triángulo con muesca trasera
     ctx.beginPath();
@@ -356,7 +388,7 @@ class Ship {
     // Llama del propulsor
     if (this.flame > 0) {
       ctx.strokeStyle = pal.flame;
-      glow(ctx, pal.flame, 8);
+      glow(ctx, pal.flame, pal.glow);
       ctx.beginPath();
       ctx.moveTo(-8, -4);
       ctx.lineTo(-8 - this.flame, 0);
@@ -416,12 +448,13 @@ type GameState = "playing" | "dead" | "gameover";
 export function createAsteroidsEngine(
   canvas: HTMLCanvasElement,
   callbacks: AsteroidsCallbacks,
+  options: { skin?: SkinId } = {},
 ): AsteroidsEngine {
   const ctx = canvas.getContext("2d");
   if (!ctx)
     throw new Error("Asteroids: no se pudo obtener el contexto 2D del canvas.");
 
-  const pal = readPalette();
+  let pal = getPalette(options.skin ?? DEFAULT_SKIN);
 
   // Entrada
   const keys: Record<string, boolean> = {};
@@ -718,5 +751,10 @@ export function createAsteroidsEngine(
     clearInput();
   }
 
-  return { start, restart, setPaused, stop };
+  function setSkin(skin: SkinId) {
+    pal = getPalette(skin);
+    draw(); // redibuja también en pausa o tras el fin; no toca el estado de juego
+  }
+
+  return { start, restart, setPaused, stop, setSkin };
 }

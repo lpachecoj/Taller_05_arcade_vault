@@ -2,10 +2,17 @@
 
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { createAsteroidsEngine } from "@/lib/games/asteroids/engine";
-import type { GameCallbacks, GameEngine, GameHandle } from "@/lib/games/types";
+import {
+  DEFAULT_SKIN,
+  type GameCallbacks,
+  type GameEngine,
+  type GameHandle,
+  type SkinId,
+} from "@/lib/games/types";
 
 interface AsteroidsCanvasProps extends GameCallbacks {
   ref?: Ref<GameHandle>;
+  skin?: SkinId;
 }
 
 /**
@@ -19,6 +26,7 @@ export function AsteroidsCanvas({
   onLives,
   onLevel,
   onGameOver,
+  skin = DEFAULT_SKIN,
 }: AsteroidsCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<GameEngine | null>(null);
@@ -34,6 +42,13 @@ export function AsteroidsCanvas({
     callbacksRef.current = { onScore, onLives, onLevel, onGameOver };
   });
 
+  // La skin se lee al crear el motor; los cambios posteriores van por setSkin (sin reiniciar).
+  const skinRef = useRef<SkinId>(skin);
+  useEffect(() => {
+    skinRef.current = skin;
+    engineRef.current?.setSkin?.(skin);
+  }, [skin]);
+
   useImperativeHandle(
     ref,
     () => ({
@@ -47,12 +62,16 @@ export function AsteroidsCanvas({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const engine = createAsteroidsEngine(canvas, {
-      onScore: (v) => callbacksRef.current.onScore(v),
-      onLives: (v) => callbacksRef.current.onLives(v),
-      onLevel: (v) => callbacksRef.current.onLevel(v),
-      onGameOver: (v) => callbacksRef.current.onGameOver(v),
-    });
+    const engine = createAsteroidsEngine(
+      canvas,
+      {
+        onScore: (v) => callbacksRef.current.onScore(v),
+        onLives: (v) => callbacksRef.current.onLives(v),
+        onLevel: (v) => callbacksRef.current.onLevel(v),
+        onGameOver: (v) => callbacksRef.current.onGameOver(v),
+      },
+      { skin: skinRef.current },
+    );
     engineRef.current = engine;
     engine.start();
 
