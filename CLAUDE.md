@@ -40,6 +40,7 @@ Gestor de paquetes: npm.
 
 - Usa siempre `/frontend-design` para diseñar la interfaz de usuario.
 - `/nuevo-juego` (`.claude/skills/nuevo-juego/`): genera la spec de un juego jugable con leaderboard; no implementa. Solo la invoca el usuario. Su `contrato-motor.md` es la referencia para implementar motores.
+- `/spec-impl-gam` (`.claude/skills/spec-impl-gam/`): igual que `/spec-impl` (lee y sigue su skill de usuario) y, al terminar el último paso, lanza el agente `skin-designer` en la misma rama `spec-NN-slug`, sin commits. Solo la invoca el usuario.
 
 ## Agentes
 
