@@ -1,14 +1,14 @@
 ---
-name: spec-impl-gam
-description: Implementa una spec aprobada igual que /spec-impl y, al terminar el último paso, lanza el agente skin-designer en la misma rama para auditar y completar las skins neón, retro y clásico. Solo la invoca el usuario.
+name: spec-impl-game
+description: Implementa una spec aprobada igual que /spec-impl y, al terminar el último paso, lanza el agente skin-designer, indicándole el id del juego implementado, en la misma rama para auditar y completar las skins neón, retro y clásico de ese juego. Solo la invoca el usuario.
 disable-model-invocation: true
 argument-hint: <NN-spec-name>
 allowed-tools: Read, Glob, Grep, Edit, Write, Agent, AskUserQuestion, Bash(git status:*), Bash(git branch:*), Bash(git checkout:*), Bash(git log:*), Bash(git diff:*), Bash(git stash:*), Bash(git add:*), Bash(git commit:*), Bash(git show:*), Bash(cat:*), Bash(ls:*)
 ---
 
-# /spec-impl-gam — Implementa una spec y completa las skins
+# /spec-impl-game — Implementa una spec y completa las skins
 
-Variante de `/spec-impl`: implementa la spec aprobada paso a paso y, al terminar el último paso, lanza el agente `skin-designer` en la misma rama. Responde siempre en español.
+Variante de `/spec-impl`: implementa la spec aprobada paso a paso y, al terminar el último paso, lanza el agente `skin-designer` sobre el juego implementado, en la misma rama. Responde siempre en español.
 
 ## Contexto de sesión
 
@@ -43,9 +43,17 @@ El argumento recibido es: `$ARGUMENTS`
 
 Se ejecuta únicamente cuando el último paso del plan está implementado y el usuario lo ha aceptado. No pidas confirmación para lanzarla: es el propósito de este comando.
 
-Lanza `Agent` con `subagent_type: "skin-designer"` y un prompt como este (sustituye `NN-slug`):
+**Obtén primero el id del juego** (`<game-id>`), porque el agente `skin-designer` no hace nada sin él:
 
-> Acabo de implementar la spec `specs/NN-slug.md` en la rama `spec-NN-slug`. Audita las skins neón, retro y clásico de todos los juegos jugables (incluido el nuevo) y completa lo que falte siguiendo tu definición.
+1. Búscalo en la spec implementada (`specs/NN-slug.md`) y confírmalo en `lib/games/registry.ts`: debe ser la clave de la entrada de registro que la spec añadió o modificó (el mismo `id` que `GAMES` y `/juegos/<id>/jugar`).
+2. Si la spec no añade ni modifica ningún juego jugable del registro, no hay skins que completar: omite la fase, dilo y pasa al Cierre.
+3. Si hay varios ids o es ambiguo, pregunta al usuario con `AskUserQuestion`. Si la spec afecta a varios juegos, lanza el agente una vez por id, de uno en uno.
+
+Lanza `Agent` con `subagent_type: "skin-designer"` y un prompt como este (sustituye `NN-slug` y `<game-id>`):
+
+> Juego objetivo: `<game-id>`.
+>
+> Acabo de implementar la spec `specs/NN-slug.md` en la rama `spec-NN-slug`. Audita las skins neón, retro y clásico **solo del juego `<game-id>`** (no revises los demás) y completa lo que falte siguiendo tu definición.
 >
 > Excepciones a tu definición para esta ejecución:
 >
@@ -60,7 +68,7 @@ Cuando el agente termine, muestra al usuario su salida: tabla de auditoría ante
 Termina con este recordatorio:
 
 ```
-✅ Spec implementada y skins revisadas en la rama spec-NN-slug (sin commits).
+✅ Spec implementada y skins de <game-id> revisadas en la rama spec-NN-slug (sin commits).
 
 Siguientes pasos:
   1. Verifica los criterios de aceptación de la spec del juego y de la spec de skins.
