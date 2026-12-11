@@ -4,10 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado del proyecto
 
-Arcade Vault es una plataforma para jugar online y competir por puntos (App Router, TypeScript, interfaz en español). Specs 01–09 y `specs/game-jam/frogger/01-frogger-core.md` implementadas:
+Arcade Vault es una plataforma para jugar online y competir por puntos (App Router, TypeScript, interfaz en español). Specs 01–10 (la 10 son las skins de salto-orbital), `specs/game-jam/frogger/01-frogger-core.md` y `specs/game-jam/salto-orbital/01-anillos-concentricos.md` implementadas:
 
 - **Pantallas:** Home (`/`), Biblioteca (`/games`), Detalle (`/juegos/[id]`), Reproductor (`/juegos/[id]/jugar`), Salón de la Fama (`/salon`), Acceso (`/acceso`) y Acerca de (`/about`).
-- **Juegos reales:** `asteroids`, `torre-neon` y `frogger`, los tres con skins neón, retro y clásico. El resto de `GAMES` (11 en total, `lib/data.ts`) son mock y el reproductor los simula; `ranaria` es un mock de tipo Frogger independiente de `frogger`.
+- **Juegos reales:** `asteroids`, `torre-neon`, `frogger` y `salto-orbital`, los cuatro con skins neón, retro y clásico. El resto de `GAMES` (12 en total, `lib/data.ts`) son mock y el reproductor los simula; `ranaria` es un mock de tipo Frogger independiente de `frogger`.
 - **Leaderboard:** por juego y global en Supabase.
 - **Contacto:** formulario de `/about` que envía correo con Resend mediante Server Action.
 - **Sesión:** no hay auth real; `av_user` es solo un nombre en `localStorage` (`components/session-provider.tsx`).

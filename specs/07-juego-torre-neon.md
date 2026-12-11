@@ -163,10 +163,10 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 ## Criterios de aceptación
 
 - [ ] `npm run build` termina sin errores de TypeScript y `npm run lint` sin errores.
-- [ ] `GAMES` tiene 10 entradas; `torre-neon` es la última y `/games` muestra 10 tarjetas. El chip "PUZZLE" deja 2 (CAÍDA, TORRE NEÓN).
+- [ ] `GAMES` tiene 10 entradas; `torre-neon` es la última y `/games` muestra 10 tarjetas. El chip "PUZZLE" deja 2 (CAÍDA, TORRE NEÓN). _(Actualizado: con SALTO ORBITAL el catálogo tiene 12 juegos; ARCADE deja 6 y el Salón, GLOBAL + 12 pestañas.)_
 - [ ] La Home sigue mostrando exactamente las mismas 6 mini-tarjetas (`GAMES.slice(0, 6)`).
 - [ ] `/juegos/torre-neon` y `/juegos/torre-neon/jugar` responden 200; la tarjeta usa la portada `cover-torre-neon`.
-- [ ] `public.games` tiene 10 filas e incluye `('torre-neon', 'TORRE NEÓN', 'PUZZLE', 'cyan')`.
+- [ ] `public.games` tiene 10 filas e incluye `('torre-neon', 'TORRE NEÓN', 'PUZZLE', 'cyan')`. _(Actualizado: con SALTO ORBITAL el catálogo tiene 12 juegos; ARCADE deja 6 y el Salón, GLOBAL + 12 pestañas.)_
 - [ ] En `/juegos/torre-neon/jugar` aparece un `<canvas>` de 800×600 lógicos en lugar de la arena decorativa y no hay incrementos automáticos de puntaje.
 - [ ] `←`/`→` mueven la pieza una columna, `↑` y `X` la rotan en sentido horario, `↓` la baja una fila y `Espacio` la deja caer de golpe; ninguna de esas teclas desplaza la página. `P` no tiene efecto.
 - [ ] Las piezas no atraviesan paredes, suelo ni bloques fijos; una rotación pegada a la pared se desplaza hasta 2 columnas si cabe y, si no cabe, no rota.
@@ -182,7 +182,7 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 - [ ] En el modal se puede escribir el nombre (incluido el espacio) sin que el juego reaccione ni la página se desplace.
 - [ ] Al guardar aparece `▸ PUNTUACIÓN GUARDADA_` y existe la fila en `scores` con `game_id = 'torre-neon'`.
 - [ ] Tras guardar, `/salon` muestra la pestaña de TORRE NEÓN con la marca (y cuenta en GLOBAL) y `/juegos/torre-neon` la muestra en el top 10, con "Partidas" y "Mejor global" reales.
-- [ ] `/salon` muestra GLOBAL más 10 pestañas de juegos.
+- [ ] `/salon` muestra GLOBAL más 10 pestañas de juegos. _(Actualizado: con SALTO ORBITAL el catálogo tiene 12 juegos; ARCADE deja 6 y el Salón, GLOBAL + 12 pestañas.)_
 - [ ] "JUGAR DE NUEVO" reinicia puntaje en 0, nivel 01, Vidas `—` y tablero vacío con pieza y vista previa nuevas.
 - [ ] Al pulsar "SALIR" o navegar a otra ruta no queda ningún `requestAnimationFrame` ni listener activo; volver a entrar inicia una partida limpia.
 - [ ] En desarrollo (Strict Mode) no se ve el juego duplicado ni la velocidad doble.
