@@ -117,6 +117,15 @@ export const GAMES: Juego[] = [
     cover: "cover-frogger",
     color: "green",
   },
+  {
+    id: "salto-orbital",
+    title: "SALTO ORBITAL",
+    short: "Salta de órbita en órbita y esquiva los asteroides.",
+    long: "Tu sonda gira sin freno alrededor de una estrella. Con las flechas arriba y abajo saltas entre cuatro órbitas para esquivar asteroides y cazar esquirlas de luz: cuanto más cerca del centro, más valen.",
+    cat: "ARCADE",
+    cover: "cover-salto-orbital",
+    color: "magenta",
+  },
 ];
 
 export const CATS = ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "VERSUS"] as const;

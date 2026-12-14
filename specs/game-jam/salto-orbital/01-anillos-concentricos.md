@@ -1,6 +1,6 @@
 # SPEC NN — Juego SALTO ORBITAL (variante 1: anillos concéntricos) jugable en Arcade Vault
 
-> **Status:** Propuesta game-jam (tema: "SALTO ORBITAL - ARCADE", variante 1 de 3)
+> **Status:** APROBADO game-jam (tema: "SALTO ORBITAL - ARCADE", variante 1 de 3)  
 > **Depends on:** SPEC 01 (reproductor `GamePlayer`, `GAMES`, sesión), SPEC 02 (la Home usa `GAMES.slice(0, 6)`), SPEC 05 (patrón de motor y canvas), SPEC 06 (`games`, `scores`, `submit_score`, rankings), SPEC 07 (registro de juegos jugables)
 > **Date:** 2026-12-07
 > **Objective:** Crear desde cero SALTO ORBITAL (`salto-orbital`), un arcade de esquivar en cuatro órbitas concéntricas, como motor en `lib/` jugable en `/juegos/salto-orbital/jugar`, con HUD de React y leaderboard en Supabase.
@@ -168,7 +168,7 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 
 1. Leer en `node_modules/next/dist/docs/01-app/` las guías de Client Components y `cacheComponents`, y `.claude/skills/nuevo-juego/contrato-motor.md`.
 2. Añadir `salto-orbital` al final de `GAMES` y `.cover-salto-orbital` en `app/globals.css` (estrella central, cuatro anillos finos, rocas magenta y una sonda cyan con estela). Comprobar `/games`, `/juegos/salto-orbital`, `/salon` y que la Home no cambia.
-3. Crear la migración, aplicarla con el MCP de Supabase (`apply_migration`), renombrar el archivo según `list_migrations` y verificar que `games` tiene 11 filas.
+3. Crear la migración, aplicarla con el MCP de Supabase (`apply_migration`), renombrar el archivo según `list_migrations` y verificar que `games` tiene 12 filas.
 4. Crear `lib/games/salto-orbital/engine.ts` con anillos, sonda, salto y bucle. Verificar con `npx tsc --noEmit`.
 5. Añadir al motor asteroides, colisiones, vidas, esquirlas, puntuación, niveles y fin.
 6. Crear `components/games/salto-orbital-canvas.tsx` (800×600 lógicos, `aspect-ratio: 4 / 3`, `stop()` en la limpieza) y registrarlo en `lib/games/registry.ts`.
@@ -178,10 +178,10 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 ## Criterios de aceptación
 
 - [ ] `npm run build` y `npm run lint` terminan sin errores.
-- [ ] `GAMES` tiene 11 entradas, `salto-orbital` es la última y `/games` muestra 11 tarjetas; el chip "ARCADE" deja 5.
+- [ ] `GAMES` tiene 12 entradas, `salto-orbital` es la última y `/games` muestra 12 tarjetas; el chip "ARCADE" deja 6 (FROGGER ya incluido).
 - [ ] La Home muestra las mismas 6 mini-tarjetas de antes.
 - [ ] `/juegos/salto-orbital` y `/juegos/salto-orbital/jugar` responden 200 y la tarjeta usa `cover-salto-orbital`.
-- [ ] `public.games` tiene 11 filas e incluye `('salto-orbital', 'SALTO ORBITAL', 'ARCADE', 'magenta')`.
+- [ ] `public.games` tiene 12 filas e incluye `('salto-orbital', 'SALTO ORBITAL', 'ARCADE', 'magenta')`.
 - [ ] El reproductor muestra un `<canvas>` de 800×600 lógicos y el puntaje no usa la simulación.
 - [ ] `↑` salta una órbita hacia fuera y `↓` una hacia dentro; en los extremos no ocurre nada y la página no se desplaza.
 - [ ] Mantener pulsada una flecha produce un solo salto; una pulsación durante el salto se ejecuta al aterrizar.
@@ -198,7 +198,7 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 - [ ] El modal "FIN DEL JUEGO" se abre una sola vez al terminar; "FIN" lo abre con el puntaje actual.
 - [ ] En el modal se puede escribir el nombre, con espacios, sin que el juego reaccione.
 - [ ] Al guardar aparece `▸ PUNTUACIÓN GUARDADA_` y hay una fila en `scores` con `game_id = 'salto-orbital'`.
-- [ ] La marca aparece en `/juegos/salto-orbital` y en `/salon` (pestaña propia y GLOBAL); el Salón muestra GLOBAL más 11 pestañas.
+- [ ] La marca aparece en `/juegos/salto-orbital` y en `/salon` (pestaña propia y GLOBAL); el Salón muestra GLOBAL más 12 pestañas.
 - [ ] "JUGAR DE NUEVO" deja puntaje 0, 3 vidas, nivel 01 y 5 asteroides, sin velocidad duplicada.
 - [ ] Al salir de la ruta no quedan `requestAnimationFrame` ni listeners; en Strict Mode no hay juego duplicado.
 - [ ] A 375 px no hay scroll horizontal y se mantiene 4:3.

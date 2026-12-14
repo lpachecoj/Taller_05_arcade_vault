@@ -104,7 +104,7 @@ Cada paso deja la app compilando y ejecutable (`npm run dev`).
 - [ ] `npm run build` termina sin errores de TypeScript y `npm run lint` sin errores.
 - [ ] Existen las rutas `/`, `/juegos/bloque-buster`, `/juegos/bloque-buster/jugar`, `/acceso` y `/salon` y responden 200.
 - [ ] `/juegos/no-existe` y `/juegos/no-existe/jugar` muestran la página 404.
-- [ ] La Biblioteca muestra 10 tarjetas; el chip "SHOOTER" deja 3 (INVASORES, ROCAS, ASTEROIDS); el chip "ARCADE" deja 4.
+- [ ] La Biblioteca muestra 10 tarjetas; el chip "SHOOTER" deja 3 (INVASORES, ROCAS, ASTEROIDS); el chip "ARCADE" deja 4. _(Actualizado: con SALTO ORBITAL el catálogo tiene 12 juegos; ARCADE deja 6 y el Salón, GLOBAL + 12 pestañas.)_
 - [ ] Buscar "xyz" muestra "NO HAY RESULTADOS"; buscar "rana" deja solo RANARIA.
 - [ ] Clic en una tarjeta o en su botón JUGAR navega a `/juegos/[id]`.
 - [ ] ~~El Detalle muestra 10 filas de puntuaciones mock~~ Reemplazado por SPEC 06: el Detalle muestra el top 10 real del juego (las 3 primeras con estilo top1/top2/top3).

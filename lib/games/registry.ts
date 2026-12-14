@@ -4,6 +4,7 @@ import type { GameCallbacks, GameHandle, SkinId } from "@/lib/games/types";
 import { AsteroidsCanvas } from "@/components/games/asteroids-canvas";
 import { TorreNeonCanvas } from "@/components/games/torre-neon-canvas";
 import { FroggerCanvas } from "@/components/games/frogger-canvas";
+import { SaltoOrbitalCanvas } from "@/components/games/salto-orbital-canvas";
 
 export interface PlayableGame {
   Component: ComponentType<
@@ -37,6 +38,13 @@ export const GAME_REGISTRY: Partial<Record<string, PlayableGame>> = {
   },
   frogger: {
     Component: FroggerCanvas,
+    startLives: 3,
+    usesLives: true,
+    usesLevel: true,
+    skins: true,
+  },
+  "salto-orbital": {
+    Component: SaltoOrbitalCanvas,
     startLives: 3,
     usesLives: true,
     usesLevel: true,
