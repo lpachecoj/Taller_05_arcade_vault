@@ -126,6 +126,15 @@ export const GAMES: Juego[] = [
     cover: "cover-salto-orbital",
     color: "magenta",
   },
+  {
+    id: "furia-vial",
+    title: "FURIA VIAL",
+    short: "Adelanta, esquiva y reparte batazos desde tu moto.",
+    long: "Acelera por una autopista de neón con rivales pegados a tu rueda trasera. Cada adelantamiento suma puntos, y cuando alguno se te empareja puedes sacar el bate y mandarlo contra el guardarraíl. Aguanta con tres vidas y no te quedes sin pista.",
+    cat: "VERSUS",
+    cover: "cover-furia-vial",
+    color: "yellow",
+  },
 ];
 
 export const CATS = ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "VERSUS"] as const;
